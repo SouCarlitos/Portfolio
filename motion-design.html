@@ -1,0 +1,304 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Juan Carlos — Motion Design Portfolio</title>
+<meta name="description" content="Motion Design — animações 2D, vinhetas de marca, tipografia cinética e criativos de alta retenção. Portfólio de Juan Carlos.">
+<link rel="icon" type="image/svg+xml" href="Img/favicon.svg">
+<meta name="theme-color" content="#131313">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juan Carlos — Motion Design">
+<meta property="og:description" content="Animações 2D, vinhetas, tipografia cinética e criativos de alta retenção. Portfólio de Juan Carlos.">
+<meta property="og:image" content="Img/og-image.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Rubik:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#004c69",
+            "background": "#131313",
+            "error-container": "#93000a",
+            "secondary-fixed": "#c4e7ff",
+            "primary-container": "#ff5070",
+            "outline": "#ac888a",
+            "inverse-primary": "#be003f",
+            "secondary-container": "#00a6e0",
+            "surface-variant": "#353534",
+            "primary-fixed-dim": "#ffb2b9",
+            "inverse-surface": "#e5e2e1",
+            "on-tertiary": "#3c2f00",
+            "on-primary-fixed-variant": "#91002e",
+            "tertiary": "#eec200",
+            "tertiary-fixed": "#ffe083",
+            "on-surface-variant": "#e6bcbf",
+            "on-tertiary-container": "#4e3e00",
+            "on-primary-container": "#5b0019",
+            "secondary-fixed-dim": "#7bd0ff",
+            "on-tertiary-fixed": "#231b00",
+            "surface-container": "#201f1f",
+            "inverse-on-surface": "#313030",
+            "surface-container-high": "#2a2a2a",
+            "surface-tint": "#ffb2b9",
+            "surface": "#131313",
+            "error": "#ffb4ab",
+            "surface-container-highest": "#353534",
+            "on-primary-fixed": "#40000f",
+            "on-tertiary-fixed-variant": "#574500",
+            "on-background": "#e5e2e1",
+            "surface-container-low": "#1c1b1b",
+            "on-secondary": "#00354a",
+            "on-surface": "#e5e2e1",
+            "surface-dim": "#131313",
+            "on-primary": "#67001e",
+            "on-error-container": "#ffdad6",
+            "primary": "#ffb2b9",
+            "tertiary-container": "#cea700",
+            "primary-fixed": "#ffdadc",
+            "outline-variant": "#5c3f41",
+            "on-secondary-fixed": "#001e2c",
+            "tertiary-fixed-dim": "#eec200",
+            "surface-container-lowest": "#0e0e0e",
+            "on-error": "#690005",
+            "surface-bright": "#3a3939",
+            "secondary": "#7bd0ff",
+            "on-secondary-container": "#00374d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "gutter-lg": "2rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin-lg": "5rem",
+            "space-lg": "1.5rem",
+            "margin-md": "3rem",
+            "gutter-sm": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Rubik"],
+            "display-hero": ["Rubik"],
+            "headline-xl-mobile": ["Rubik"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-xl": ["Rubik"],
+            "headline-md": ["Rubik"],
+            "headline-lg-mobile": ["Rubik"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Rubik"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+            "display-hero": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+            "headline-xl-mobile": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+            "headline-xl": ["48px", {"lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-md": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+            "body-lg": ["17px", {"lineHeight": "26px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700"}],
+            "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+            "display-hero-mobile": ["40px", {"lineHeight": "46px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface-container-lowest font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col justify-between">
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/85 backdrop-blur-xl border-b border-surface-container-high/40">
+<div class="h-20 max-w-[1400px] mx-auto px-gutter flex items-center justify-between">
+<div class="flex items-center justify-start flex-1">
+  <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low/90 hover:bg-surface-container text-on-surface-variant hover:text-on-surface border border-surface-container-high/40 text-label-sm font-medium transition-all group">
+    <span class="material-symbols-outlined text-[16px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+    <span id="txt-back-home">Início</span>
+  </a>
+</div>
+<nav class="flex items-center bg-surface-container-low/90 p-1.5 rounded-full gap-1 border border-surface-container-high/50">
+  <a aria-current="page" class="px-space-md py-space-xs bg-primary-container text-on-primary font-bold rounded-full text-label-md shadow-[0_0_20px_rgba(255,80,112,0.35)] transition-all" href="motion-design.html" id="nav-motion">
+    Motion Design
+  </a>
+  <a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-all" href="edicao-videos.html" id="nav-editing">
+    Edição &amp; Vídeos
+  </a>
+  <a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-all" href="design-grafico.html" id="nav-design">
+    Design Gráfico
+  </a>
+</nav>
+<div class="flex items-center justify-end flex-1"><div class="flex items-center gap-1 bg-surface-container-low/90 p-1 rounded-full border border-surface-container-high/50 text-label-sm font-semibold select-none" id="lang-selector">
+  <button type="button" onclick="switchLang('pt')" data-lang="pt" class="lang-btn px-2.5 py-1 rounded-full bg-primary-container text-on-primary shadow-[0_0_12px_rgba(255,80,112,0.35)] transition-all">PT</button>
+  <button type="button" onclick="switchLang('en')" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-all">EN</button>
+  <button type="button" onclick="switchLang('es')" data-lang="es" class="lang-btn px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-all">ES</button>
+</div></div></div>
+</header>
+<main class="w-full pt-28 pb-16 flex-1 relative overflow-hidden">
+<div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-primary-container/10 blur-[130px] rounded-full"></div>
+<div class="max-w-[1280px] mx-auto px-gutter relative z-10">
+<section class="pt-6 pb-12"><div class="flex flex-col items-start border-b border-surface-container-high/60 pb-8"><h1 id="txt-title" style="font-size: clamp(2.75rem, 5vw, 4.25rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.75rem;"><span style="color: #ffffff;">MOTION</span> <span style="color: #ff2a5f;">DESIGN</span></h1><p id="txt-subtitle" style="font-size: 1.125rem; line-height: 1.6; color: #a1a1aa; margin-bottom: 2.5rem; max-width: 800px;">Animações 2D/3D, vinhetas de marca, tipografia cinética e criativos de retenção.</p></div></section>
+<section class="py-4"><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
+<article class="group cursor-pointer rounded-xl bg-surface-container overflow-hidden border border-surface-container-high/40 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.8),0_0_24px_rgba(123,208,255,0.18)]" onclick="openModal('Nintendo Latam — Promo Teaser', 'Game Launch &amp; Social Ads', 'https://lh3.googleusercontent.com/aida-public/AB6AXuB8NJiGvs-ePrDazjxGv78PgTNPd6RpsnaOYdoimhYgdtZ1vOOTG7aFFiLF8SM_oAASDSmH4MZPtJ6FV3p5aqw2-F4CprpTOp9N0JSaj0-83lYgLMtmrKVDHw8BR1etDjrE7ju3vcFExTZnqoH2mCuYLlfeYHHUldYH9m1v5bk0RtOcVdf5qKuC7bCKhLP37ftVLS3ORR1j8uX8J6yywq67Crn_a5ShTNvVfoCuKe0', 'Vinhetas ultra dinâmicas para lançamentos de games com tipografia expressiva sincronizada com sound effects impactantes e ganchos em 3 segundos.', 'Kinetic Typography • Sound FX', 'NINTENDO LATAM')"><div class="relative w-full aspect-[16/10] bg-surface-container-lowest overflow-hidden"><div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuB8NJiGvs-ePrDazjxGv78PgTNPd6RpsnaOYdoimhYgdtZ1vOOTG7aFFiLF8SM_oAASDSmH4MZPtJ6FV3p5aqw2-F4CprpTOp9N0JSaj0-83lYgLMtmrKVDHw8BR1etDjrE7ju3vcFExTZnqoH2mCuYLlfeYHHUldYH9m1v5bk0RtOcVdf5qKuC7bCKhLP37ftVLS3ORR1j8uX8J6yywq67Crn_a5ShTNvVfoCuKe0&quot;);"></div><div class="absolute inset-0 bg-surface-container-lowest/50 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-opacity duration-300 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform"><span class="material-symbols-outlined text-[24px]">visibility</span></span></div><span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface-container-lowest/80 backdrop-blur-md text-secondary font-label-sm text-[11px] uppercase tracking-wider font-bold">Kinetic Typography</span></div><div class="p-4 flex items-center justify-between"><div><h2 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-secondary transition-colors">Nintendo Latam — Promo Teaser</h2><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Game Launch &amp; Social Ads</p></div><span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary text-[20px] transition-transform group-hover:translate-x-0.5">north_east</span></div></article>
+<article class="group cursor-pointer rounded-xl bg-surface-container overflow-hidden border border-surface-container-high/40 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.8),0_0_24px_rgba(255,80,112,0.18)]" onclick="openModal('Campanha Institucional Shell', 'Case Institucional &amp; Infográficos', 'https://lh3.googleusercontent.com/aida-public/AB6AXuD7Jzw5A1FX9BsfH81BEupdK3Ywl-J5P7xIG72xmdNiVY3QrOrlygY9rvf3GgwPh9j978wJyOpCChOngcIDoZzwoasSjGEjGSfzoGh2TvVLxzMadj5qWk4Kmdx6tTG06HWoF3Zi7gglutrkJVv1JVVxRZ5sqk1QmA6QQwG_HRKjc9Pi80f7Gix8CObBoxxfJ9oxK1ikeN5C0_3pPqg4y47eHdBqCVZ4M0Ry2Yzc5Fs', 'Motion infográfico de alta precisão com transições líquidas e mapas de dados animados para comunicação interna e externa de grande escala corporativa.', '2D Animation • Corporate Motion', 'SHELL LATAM')"><div class="relative w-full aspect-[16/10] bg-surface-container-lowest overflow-hidden"><div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuD7Jzw5A1FX9BsfH81BEupdK3Ywl-J5P7xIG72xmdNiVY3QrOrlygY9rvf3GgwPh9j978wJyOpCChOngcIDoZzwoasSjGEjGSfzoGh2TvVLxzMadj5qWk4Kmdx6tTG06HWoF3Zi7gglutrkJVv1JVVxRZ5sqk1QmA6QQwG_HRKjc9Pi80f7Gix8CObBoxxfJ9oxK1ikeN5C0_3pPqg4y47eHdBqCVZ4M0Ry2Yzc5Fs&quot;);"></div><div class="absolute inset-0 bg-surface-container-lowest/50 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-opacity duration-300 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform"><span class="material-symbols-outlined text-[24px]">visibility</span></span></div><span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface-container-lowest/80 backdrop-blur-md text-primary font-label-sm text-[11px] uppercase tracking-wider font-bold">2D Animation</span></div><div class="p-4 flex items-center justify-between"><div><h2 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">Campanha Institucional Shell</h2><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Corporate &amp; Infographics</p></div><span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[20px] transition-transform group-hover:translate-x-0.5">north_east</span></div></article>
+<article class="group cursor-pointer rounded-xl bg-surface-container overflow-hidden border border-surface-container-high/40 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.8),0_0_24px_rgba(238,194,0,0.18)]" onclick="openModal('Fini Guloseimas — Criativos de Impacto', 'Social Media Ads &amp; 3D/2D', 'https://lh3.googleusercontent.com/aida-public/AB6AXuC_29K9TlJbjn7LqaYTMQmfoIBfW_wnz1sq0nxkDG0F9RLL5UrlXjUyYFHOEIJiMI9RwrCt3DcmBEfHMf-OF1eeXwRA7v9bACD40Fbgoa4ajuKWl9skj3su-isp0bCtTdo-EX-axRevUtFRh5OJE9HH9Ca3ZkW8XZtbKXizKm8L1PuI_hVgPfu31L7RxkMleIWgHSHc9uowiQpqq0HPMzIu7fIrjjqoX4Qq5g_zBA0', 'Animações orgânicas, elásticas e divertidas para linhas de produtos Fini, gerando alta conversão e engajamento em TikTok Ads e Reels.', 'Pop Motion • Performance', 'FINI BRASIL')"><div class="relative w-full aspect-[16/10] bg-surface-container-lowest overflow-hidden"><div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuC_29K9TlJbjn7LqaYTMQmfoIBfW_wnz1sq0nxkDG0F9RLL5UrlXjUyYFHOEIJiMI9RwrCt3DcmBEfHMf-OF1eeXwRA7v9bACD40Fbgoa4ajuKWl9skj3su-isp0bCtTdo-EX-axRevUtFRh5OJE9HH9Ca3ZkW8XZtbKXizKm8L1PuI_hVgPfu31L7RxkMleIWgHSHc9uowiQpqq0HPMzIu7fIrjjqoX4Qq5g_zBA0&quot;);"></div><div class="absolute inset-0 bg-surface-container-lowest/50 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-opacity duration-300 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform"><span class="material-symbols-outlined text-[24px]">visibility</span></span></div><span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface-container-lowest/80 backdrop-blur-md text-tertiary font-label-sm text-[11px] uppercase tracking-wider font-bold">Social Ads</span></div><div class="p-4 flex items-center justify-between"><div><h2 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-tertiary transition-colors">Fini Guloseimas — Criativos</h2><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Social Media &amp; Retenção</p></div><span class="material-symbols-outlined text-on-surface-variant group-hover:text-tertiary text-[20px] transition-transform group-hover:translate-x-0.5">north_east</span></div></article>
+<article class="group cursor-pointer rounded-xl bg-surface-container overflow-hidden border border-surface-container-high/40 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.8),0_0_24px_rgba(255,80,112,0.18)]" onclick="openModal('C6 Bank &amp; Bic — Vinhetas Comerciais', 'Brand Identity &amp; Broadcast', 'https://lh3.googleusercontent.com/aida-public/AB6AXuBtnDww4kG0Uc1j5TEUi5oHptNRDrI0WqJNTR0qCW3zUURkrPAx0g-jyJOz2TF0PsTNX7VBrSGRlEm3opi73mFTURNVIEl10SgeZTiQhLqb58v06t4JCVlgQ3u8p9MpN64NBeTpYt_HUBQfuqMEe14kEC8EAkKDCsSNjU1kas5em5lk_lT13nABsG-Y8L7_zzzq73rQg67DkhuKDVsqEvetox-SyX0q99xahboL_DI', 'Guia de movimento e vinhetas de encerramento elegantes com foco em consistância cromática de marca e acabamento broadcast premium.', 'Brand Opener • Broadcast', 'C6 BANK / BIC')"><div class="relative w-full aspect-[16/10] bg-surface-container-lowest overflow-hidden"><div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBtnDww4kG0Uc1j5TEUi5oHptNRDrI0WqJNTR0qCW3zUURkrPAx0g-jyJOz2TF0PsTNX7VBrSGRlEm3opi73mFTURNVIEl10SgeZTiQhLqb58v06t4JCVlgQ3u8p9MpN64NBeTpYt_HUBQfuqMEe14kEC8EAkKDCsSNjU1kas5em5lk_lT13nABsG-Y8L7_zzzq73rQg67DkhuKDVsqEvetox-SyX0q99xahboL_DI&quot;);"></div><div class="absolute inset-0 bg-surface-container-lowest/50 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-opacity duration-300 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform"><span class="material-symbols-outlined text-[24px]">visibility</span></span></div><span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface-container-lowest/80 backdrop-blur-md text-primary font-label-sm text-[11px] uppercase tracking-wider font-bold">Broadcast</span></div><div class="p-4 flex items-center justify-between"><div><h2 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">C6 Bank &amp; Bic — Vinhetas</h2><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Brand Identity Motion</p></div><span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[20px] transition-transform group-hover:translate-x-0.5">north_east</span></div></article>
+<article class="group cursor-pointer rounded-xl bg-surface-container overflow-hidden border border-surface-container-high/40 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.8),0_0_24px_rgba(123,208,255,0.18)]" onclick="openModal('Mindgruve Global — Social Ads', 'Performance Marketing &amp; Direct Response', 'https://lh3.googleusercontent.com/aida-public/AB6AXuDwI-UMZvQIZRIAtmUgU96oVd2-qlcoP3A9SDwrTY06zV7B1sDJfVDACmcrcj9bbq2pQkoVGZiZEU9FpNJTmtJPoxLEuIk271TyyzoA74gMgS5VBNZqdxRVNuVgXgWD_uoVSYlpUAz8xP3DVrRGW5-E5l8DSa0rKbrP-VXDGCzvVFl2Q8v7m5OV3Rebyq-gCXxQ1DMdaDFRba-nHSWYX8fcvQBugelDfSUNbrhD5Gk', 'Criativos ágeis focados no público norte-americano e europeu com microinterações de produto, overlays HUD e teste A/B para conversão máxima.', 'Performance Ads • Meta Ads', 'MINDGRUVE USA')"><div class="relative w-full aspect-[16/10] bg-surface-container-lowest overflow-hidden"><div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDwI-UMZvQIZRIAtmUgU96oVd2-qlcoP3A9SDwrTY06zV7B1sDJfVDACmcrcj9bbq2pQkoVGZiZEU9FpNJTmtJPoxLEuIk271TyyzoA74gMgS5VBNZqdxRVNuVgXgWD_uoVSYlpUAz8xP3DVrRGW5-E5l8DSa0rKbrP-VXDGCzvVFl2Q8v7m5OV3Rebyq-gCXxQ1DMdaDFRba-nHSWYX8fcvQBugelDfSUNbrhD5Gk&quot;);"></div><div class="absolute inset-0 bg-surface-container-lowest/50 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-opacity duration-300 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform"><span class="material-symbols-outlined text-[24px]">visibility</span></span></div><span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface-container-lowest/80 backdrop-blur-md text-secondary font-label-sm text-[11px] uppercase tracking-wider font-bold">Performance</span></div><div class="p-4 flex items-center justify-between"><div><h2 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-secondary transition-colors">Mindgruve Global — Social Ads</h2><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Performance Marketing</p></div><span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary text-[20px] transition-transform group-hover:translate-x-0.5">north_east</span></div></article>
+<article class="group cursor-pointer rounded-xl bg-surface-container overflow-hidden border border-surface-container-high/40 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.8),0_0_24px_rgba(238,194,0,0.18)]" onclick="openModal('Openers Cinéticos &amp; Loops', 'Visual Hooks &amp; Creator Packs', 'https://lh3.googleusercontent.com/aida-public/AB6AXuA429cMuAar67jmbpviPk_NoRp2Umb5ZQ2oBWSYlTTDMxSJ1W8bl8DAn1V3g2DO1f2KX3EAUhAuNuXo2janQSNkCQZ04imWdiyG56sDykk1-LTZQfolttEV5Hu_m68P11si-aiNX-nfZvQ7mmEZT0TqmvKd9JNfzmKlozY6YJ7saiBapAFo2HG6P5V2p8vKZi_EMBfWZ0XGIyp8Z0FHDsttKbg9qhgFlgsc9P8xfSg', 'Sistemas modulares de vinhetas, lower thirds, transições de tela e overlays personalizadas para grandes criadores e streamers de YouTube.', 'Visual Hooks • Motion Pack', 'SOU CARLITOS')"><div class="relative w-full aspect-[16/10] bg-surface-container-lowest overflow-hidden"><div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuA429cMuAar67jmbpviPk_NoRp2Umb5ZQ2oBWSYlTTDMxSJ1W8bl8DAn1V3g2DO1f2KX3EAUhAuNuXo2janQSNkCQZ04imWdiyG56sDykk1-LTZQfolttEV5Hu_m68P11si-aiNX-nfZvQ7mmEZT0TqmvKd9JNfzmKlozY6YJ7saiBapAFo2HG6P5V2p8vKZi_EMBfWZ0XGIyp8Z0FHDsttKbg9qhgFlgsc9P8xfSg&quot;);"></div><div class="absolute inset-0 bg-surface-container-lowest/50 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-opacity duration-300 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform"><span class="material-symbols-outlined text-[24px]">visibility</span></span></div><span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface-container-lowest/80 backdrop-blur-md text-tertiary font-label-sm text-[11px] uppercase tracking-wider font-bold">Creator Packs</span></div><div class="p-4 flex items-center justify-between"><div><h2 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-tertiary transition-colors">Openers Cinéticos &amp; Loops</h2><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Motion Graphics Assets</p></div><span class="material-symbols-outlined text-on-surface-variant group-hover:text-tertiary text-[20px] transition-transform group-hover:translate-x-0.5">north_east</span></div></article>
+</div></section></div>
+</main>
+<div class="fixed inset-0 z-[100] hidden items-center justify-center p-4 md:p-8 bg-black/75 backdrop-blur-[16px] transition-opacity duration-300" id="projectModal" onclick="closeModalOnBackdrop(event)">
+<div class="relative w-full max-w-4xl bg-surface-container rounded-2xl overflow-hidden shadow-2xl border border-surface-container-high flex flex-col max-h-[90vh]">
+<div class="h-14 px-6 bg-surface-container-high/70 flex items-center justify-between border-b border-surface-container-highest/50">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-error-container"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="text-xs font-mono uppercase text-on-surface-variant tracking-wider ml-2" id="modalClient">CLIENTE</span>
+</div>
+<button aria-label="Fechar Modal" class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center transition-colors" onclick="closeModal()"><span class="material-symbols-outlined text-[20px]">close</span></button>
+</div>
+<div class="overflow-y-auto p-6 md:p-8 flex flex-col gap-6">
+<div class="relative w-full aspect-video rounded-xl bg-surface-container-lowest overflow-hidden shadow-inner flex items-center justify-center group">
+<img alt="Project Visual Preview" class="w-full h-full object-cover" id="modalImage" src="">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="w-16 h-16 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-[0_0_30px_rgba(255,80,112,0.6)] cursor-pointer hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[36px] ml-1">play_arrow</span></span>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+<div class="flex-1">
+<span class="text-xs font-mono text-tertiary uppercase tracking-wider block mb-1" id="modalTags">Tags</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold" id="modalTitle">Título do Projeto</h3>
+<p class="text-sm text-primary font-medium mt-0.5 mb-3" id="modalCategory">Categoria</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" id="modalDescription">Descrição detalhada do projeto animado.</p>
+</div>
+<div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-all shadow-[0_0_20px_rgba(255,80,112,0.35)]" href="https://www.behance.net/SouCarlitos" rel="noopener noreferrer" target="_blank">
+<span>Ver no Behance</span>
+<span class="material-symbols-outlined text-[18px]">north_east</span>
+</a>
+<button class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" onclick="closeModal()" type="button">Fechar Janela</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="w-full bg-surface-container-lowest border-t border-surface-container-high/40 py-6">
+<div class="max-w-[1400px] mx-auto px-gutter flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3"><span id="txt-footer-copy" class="font-label-sm text-label-sm text-on-surface-variant">© 2026 Juan Carlos. Todos os direitos reservados.</span><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span><span id="txt-footer-loc" class="font-label-sm text-label-sm text-on-surface-variant/80">São Paulo, BR</span></div>
+<div class="flex flex-wrap items-center gap-2">
+<a class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1.5" href="mailto:jcroksn.2002@gmail.com"><span class="material-symbols-outlined text-[16px]">mail</span><span>E-mail</span></a>
+<a class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1.5" href="https://wa.me/5511968644983" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">chat</span><span>WhatsApp</span></a>
+<a class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1.5" href="https://www.behance.net/SouCarlitos" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">palette</span><span>Behance</span></a>
+<a class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1.5" href="https://www.linkedin.com/in/juancarlosalmeidaroman/" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">person_outline</span><span>LinkedIn</span></a>
+<a class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1.5" href="https://www.instagram.com/soucarlitos_" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">photo_camera</span><span>Instagram</span></a>
+</div>
+</div>
+</footer>
+<script>
+    function openModal(title, category, imageSrc, description, tags, client) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalCategory').textContent = category;
+      document.getElementById('modalImage').src = imageSrc;
+      document.getElementById('modalDescription').textContent = description;
+      document.getElementById('modalTags').textContent = tags;
+      document.getElementById('modalClient').textContent = 'CLIENTE: ' + client;
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'projectModal') closeModal();
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+<script id="i18n-script">
+  const translations = {
+    pt: {
+      backHome: 'Início', navMotion: 'Motion Design', navEditing: 'Edição & Vídeos', navDesign: 'Design Gráfico',
+      title: 'MOTION DESIGN',
+      subtitle: 'Animações 2D, vinhetas, tipografia cinética e criativos dinâmicos de alta retenção para marcas globais e canais de escala.',
+      footerCopy: '© 2026 Juan Carlos. Todos os direitos reservados.', footerLoc: 'São Paulo, BR'
+    },
+    en: {
+      backHome: 'Home', navMotion: 'Motion Design', navEditing: 'Video Editing', navDesign: 'Graphic Design',
+      title: 'MOTION DESIGN',
+      subtitle: '2D animations, motion openers, kinetic typography, and high-retention dynamic creatives for global brands and scaling channels.',
+      footerCopy: '© 2026 Juan Carlos. All rights reserved.', footerLoc: 'São Paulo, Brazil'
+    },
+    es: {
+      backHome: 'Inicio', navMotion: 'Diseño Motion', navEditing: 'Edición & Video', navDesign: 'Diseño Gráfico',
+      title: 'MOTION DESIGN',
+      subtitle: 'Animaciones 2D, cortinillas, tipografía cinética y creativos dinámicos de alta retención para marcas globales y canales a escala.',
+      footerCopy: '© 2026 Juan Carlos. Todos los derechos reservados.', footerLoc: 'São Paulo, Brasil'
+    }
+  };
+  function switchLang(lang) {
+    const t = translations[lang];
+    if (!t) return;
+    try { localStorage.setItem('portfolio_lang', lang); } catch(e) {}
+    const elBack = document.getElementById('txt-back-home');
+    if (elBack) elBack.textContent = t.backHome;
+    const elNavMotion = document.getElementById('nav-motion');
+    if (elNavMotion) elNavMotion.textContent = t.navMotion;
+    const elNavEditing = document.getElementById('nav-editing');
+    if (elNavEditing) elNavEditing.textContent = t.navEditing;
+    const elNavDesign = document.getElementById('nav-design');
+    if (elNavDesign) elNavDesign.textContent = t.navDesign;
+    const elTitle = document.getElementById('txt-title');
+    if (elTitle) { const parts = t.title.split(' '); const firstWord = parts.shift(); elTitle.innerHTML = '<span style="color: #ffffff;">' + firstWord + '</span> <span style="color: #ff2a5f;">' + parts.join(' ') + '</span>'; }
+    const elSub = document.getElementById('txt-subtitle');
+    if (elSub) elSub.textContent = t.subtitle;
+    const elCopy = document.getElementById('txt-footer-copy');
+    if (elCopy) elCopy.textContent = t.footerCopy;
+    const elLoc = document.getElementById('txt-footer-loc');
+    if (elLoc) elLoc.textContent = t.footerLoc;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      if (btn.getAttribute('data-lang') === lang) {
+        btn.className = 'lang-btn px-2.5 py-1 rounded-full bg-primary-container text-on-primary shadow-[0_0_12px_rgba(255,80,112,0.35)] transition-all';
+      } else {
+        btn.className = 'lang-btn px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-all';
+      }
+    });
+    document.documentElement.setAttribute('lang', lang === 'pt' ? 'pt-BR' : lang);
+  }
+  try { const savedLang = localStorage.getItem('portfolio_lang'); if (savedLang && translations[savedLang]) switchLang(savedLang); else if (!savedLang) { localStorage.setItem('portfolio_lang', 'pt'); } } catch(e) {}
+</script>
+</body></html>
