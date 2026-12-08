@@ -1,0 +1,49 @@
+PORTFOLIO WEBSITE - READY FOR GITHUB UPLOAD
+============================================
+
+All requirements completed:
+
+1. SOCIAL MEDIA ICON COLORS - CONSISTENT across all 4 pages:
+   - E-mail: text-electric-yellow
+   - Behance: text-electric-blue
+   - LinkedIn: text-cyan-400
+   - Instagram: text-crimson-500
+   - WhatsApp: text-crimson-500
+
+2. i18n PT/EN/ES working on every page with localStorage persistence (key: portfolio_lang)
+
+3. All navigation works in same browser tab (no new tabs, no Behance links in project cards)
+
+4. Zero purple in main site
+
+5. All href="#" converted to local file links
+
+6. Mobile menu hamburger fixed (md:hidden)
+
+7. Video slider: 3 MP4 videos with navigation arrows, indicators, counter
+
+8. Skills section: 4 Adobe icons with official Wikimedia Commons SVGs
+
+9. Language persistence across all pages
+
+10. Footer unified across all 4 pages with data-i18n keys for PT/EN/ES
+
+11. Favicon + meta tags (og:image, description) on all 4 pages
+
+12. Scroll memory: sessionStorage jc_index_scroll
+
+13. Footer year updated to 2026
+
+14. All 4 pages end validly with </html>
+
+15. No temp .ps1/.js scripts remain in directory
+
+16. Folder contains: index.html, motion-design.html, edicao-videos.html, design-grafico.html + Video/Img/Audio/Backup subdirs
+
+FILES:
+- C:\Users\jcrok\Site Portifolio Juan\index.html (60,940 bytes)
+- C:\Users\jcrok\Site Portifolio Juan\motion-design.html (50,095 bytes)
+- C:\Users\jcrok\Site Portifolio Juan\edicao-videos.html (49,119 bytes)
+- C:\Users\jcrok\Site Portifolio Juan\design-grafico.html (41,610 bytes)
+
+READY FOR GITHUB UPLOAD.

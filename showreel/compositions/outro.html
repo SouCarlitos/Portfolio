@@ -1,0 +1,65 @@
+<template>
+<style>
+*{box-sizing:border-box;}
+#root{position:absolute;inset:0;background:#09090d;overflow:hidden;font-family:'Outfit',sans-serif;}
+.bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#09090d;}
+.blob{position:absolute;width:1100px;height:1100px;border-radius:50%;will-change:transform;}
+.b1{background:radial-gradient(circle,rgba(244,63,94,.55) 0%,rgba(244,63,94,0) 68%);left:-280px;top:-260px;}
+.b2{background:radial-gradient(circle,rgba(250,204,21,.42) 0%,rgba(250,204,21,0) 68%);right:-320px;bottom:-320px;}
+.b3{background:radial-gradient(circle,rgba(6,182,212,.38) 0%,rgba(6,182,212,0) 68%);left:620px;top:360px;}
+.b4{background:radial-gradient(circle,rgba(59,130,246,.30) 0%,rgba(59,130,246,0) 68%);right:240px;top:-300px;}
+.design .b1{background:radial-gradient(circle,rgba(244,63,94,.75) 0%,rgba(244,63,94,0) 66%);}
+.design .b2{background:radial-gradient(circle,rgba(250,204,21,.62) 0%,rgba(250,204,21,0) 66%);}
+.design .b3{background:radial-gradient(circle,rgba(6,182,212,.55) 0%,rgba(6,182,212,0) 66%);}
+.design .b4{background:radial-gradient(circle,rgba(59,130,246,.45) 0%,rgba(59,130,246,0) 66%);}
+.mesh{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:80px 80px;mix-blend-mode:overlay;}
+.conic{position:absolute;left:50%;top:50%;width:2200px;height:2200px;margin:-1100px 0 0 -1100px;background:conic-gradient(from 0deg,transparent 0deg,rgba(250,204,21,.20) 55deg,transparent 115deg,rgba(6,182,212,.18) 195deg,transparent 255deg,rgba(244,63,94,.22) 315deg,transparent 360deg);mix-blend-mode:screen;}
+.ring{position:absolute;left:50%;top:50%;width:1480px;height:1480px;margin:-740px 0 0 -740px;border:2px solid rgba(250,204,21,.25);border-radius:50%;}
+.abs{position:absolute;transform-origin:center;}
+.flash{position:absolute;inset:0;z-index:90;mix-blend-mode:screen;}
+.tag{position:absolute;left:120px;bottom:132px;z-index:95;font-family:'Space Mono',monospace;font-size:28px;letter-spacing:.18em;text-transform:uppercase;color:#facc15;background:#09090d;padding:10px 18px 10px 14px;border-left:3px solid #f43f5e;display:flex;align-items:center;gap:14px;}
+.tag span{display:block;}
+.tag i{display:block;width:54px;height:2px;background:#facc15;}
+.bar{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#f43f5e;transform-origin:left center;z-index:96;}
+
+.block{position:absolute;left:0;top:0;width:18px;height:100%;background:#facc15;transform-origin:top center;z-index:20;}
+.star{position:absolute;right:130px;top:120px;font-size:78px;color:#f43f5e;line-height:1;z-index:20;}
+.otitle{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 130px;z-index:20;}
+.otitle span{display:block;font-family:'Archivo Black';font-size:170px;line-height:.86;letter-spacing:-.04em;color:#fff;}
+.otitle span:first-child{color:#facc15;}
+.octa{position:absolute;left:130px;bottom:150px;z-index:30;}
+.octa span{display:block;font-family:'Archivo Black';font-size:140px;line-height:.9;letter-spacing:-.03em;color:#fff;text-transform:uppercase;}
+</style>
+<div id="root" data-composition-id="outro" data-width="1920" data-height="1080" data-layout-allow-overflow="true">
+<div class="bg default" id="outro-bg">
+  <div class="blob b1" id="outro-b1"></div>
+  <div class="blob b2" id="outro-b2"></div>
+  <div class="blob b3" id="outro-b3"></div>
+  <div class="blob b4" id="outro-b4"></div>
+  
+  <div class="mesh" id="outro-mesh"></div>
+</div><div class="block" id="outro-block"></div>
+<div class="star" id="outro-star">★</div>
+<div class="otitle clip" id="outro-title" data-start="0.93" data-duration="1.395" data-track-index="1">
+  <span id="outro-l1">JUAN</span><span id="outro-l2">CARLOS</span>
+</div>
+<div class="octa clip" id="outro-cta" data-start="2.326" data-duration="2.326" data-track-index="1">
+  <span id="outro-c1">LET'S CREATE</span>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#outro-b1",{x:-120,y:-80,scale:1,rotate:0},{x:200,y:90,scale:1.25,rotate:20,duration:4.651,ease:"none"},0);
+tl.fromTo("#outro-b2",{x:120,y:60,scale:1,rotate:0},{x:-180,y:-100,scale:1.2,rotate:-18,duration:4.651,ease:"none"},0);
+tl.fromTo("#outro-b3",{x:-160,y:40,scale:1,rotate:0},{x:140,y:-120,scale:1.3,rotate:14,duration:4.651,ease:"none"},0);
+tl.fromTo("#outro-b4",{x:80,y:-60,scale:1,rotate:0},{x:-120,y:120,scale:1.15,rotate:-22,duration:4.651,ease:"none"},0);
+tl.fromTo("#outro-mesh",{backgroundPosition:"0px 0px"},{backgroundPosition:"80px 80px",duration:4.651,ease:"none"},0);
+tl.fromTo("#outro-block",{scaleY:0},{scaleY:1,duration:0.18,ease:"power3.out"},0);
+tl.fromTo("#outro-star",{scale:0,rotate:-45},{scale:1,rotate:0,duration:0.22,ease:"back.out(2)"},0.1);
+tl.fromTo("#outro-l1",{y:120,opacity:0},{y:0,opacity:1,duration:0.2,ease:"power4.out"},0.93);
+tl.fromTo("#outro-l2",{y:120,opacity:0},{y:0,opacity:1,duration:0.2,ease:"power4.out"},1.163);
+tl.fromTo("#outro-c1",{y:70,opacity:0,scale:.94},{y:0,opacity:1,scale:1,duration:0.26,ease:"power4.out"},2.326);
+window.__timelines["outro"] = tl;
+</script>
+</template>

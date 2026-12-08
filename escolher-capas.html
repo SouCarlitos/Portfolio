@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escolher capas dos vídeos</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0e0e12; color: #f2f0f7; font-family: 'Segoe UI', Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 22px; background: rgba(14,14,18,.92); backdrop-filter: blur(12px); border-bottom: 1px solid #26262f; }
+  h1 { font-size: 18px; margin: 0; letter-spacing: .04em; }
+  h1 span { color: #ff2a5f; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  button { cursor: pointer; border: 1px solid #33333f; background: #1b1b24; color: #f2f0f7; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: .2s; }
+  button:hover { background: #26262f; border-color: #555; }
+  button.primary { background: #ff2a5f; border-color: #ff2a5f; color: #fff; }
+  button.primary:hover { background: #ff4a75; }
+  button.ghost { background: transparent; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; padding: 22px; }
+  .item { background: #15151d; border: 1px solid #26262f; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .item.chosen { border-color: #ff2a5f; box-shadow: 0 0 0 1px #ff2a5f, 0 10px 30px rgba(255,42,95,.18); }
+  video { width: 100%; aspect-ratio: 16/9; background: #000; display: block; object-fit: contain; }
+  .meta { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 9px; }
+  .name { font-size: 12px; color: #b8b6c9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row button { padding: 6px 11px; font-size: 12px; }
+  .badge { font-size: 12px; font-weight: 700; color: #ffd34d; background: rgba(255,211,77,.1); border: 1px solid rgba(255,211,77,.3); padding: 4px 9px; border-radius: 999px; }
+  .counter { font-size: 13px; color: #b8b6c9; }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #ff2a5f; color: #fff; padding: 12px 20px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: .25s; z-index: 100; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Escolher <span>capas</span> dos vídeos</h1>
+  <div class="counter" id="counter"></div>
+  <div class="actions">
+    <button class="ghost" id="clear">Limpar tudo</button>
+    <button id="copy">Copiar JSON</button>
+    <button class="primary" id="export">Exportar capas.json</button>
+  </div>
+</header>
+<main id="grid"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const VIDEOS = [
+  "Video/web/Airbnb/AIRBNB FINAL.mp4",
+  "Video/web/Animações Sites/1.mp4",
+  "Video/web/Animações Sites/2.mp4",
+  "Video/web/Animações Sites/3.4.mp4",
+  "Video/web/Animações Sites/4.4.mp4",
+  "Video/web/Animações Sites/5.5.mp4",
+  "Video/web/Edicao/alumia-7-anos.mp4",
+  "Video/web/Edicao/alumia-atracao-digital.mp4",
+  "Video/web/Edicao/comercial-lari.mp4",
+  "Video/web/Edicao/comercial-supra.mp4",
+  "Video/web/Edicao/mann-filter.mp4",
+  "Video/web/Edicao/zoom-instagram-1.mp4",
+  "Video/web/Edicao/zoom-instagram-2.mp4",
+  "Video/web/Edicao/zoom-instagram-3.mp4",
+  "Video/web/KFC/PSD_KFC.mp4",
+  "Video/web/KFC/PSD_MONTAGEM FINAL COM MUSICA.mp4",
+  "Video/web/Lubrax/01.mp4",
+  "Video/web/Lubrax/02.mp4",
+  "Video/web/Lubrax/03.mp4",
+  "Video/web/Mario Party Jamboree/Mario Story V2.mp4",
+  "Video/web/Mini Serie Abertura/DGYDqZA-An-_576.mp4",
+  "Video/web/Motion TIKTOK/final v1 (1).mp4",
+  "Video/web/Nike/NIKE DUNK MOTION.mp4",
+  "Video/web/Panasonic/Vídeo Panasonic 02 [BT71].mp4",
+  "Video/web/Panasonic/Vídeo Panasonic 02 {F130-F150}.mp4",
+  "Video/web/Shell 1.mp4",
+  "Video/web/Shell 2.mp4",
+  "Video/web/dk-amazon-1.mp4",
+  "Video/web/dk-amazon-2.mp4",
+  "Video/web/dk-amazon-3.mp4"
+];
+const KEY = 'capas-escolhidas';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+
+const grid = document.getElementById('grid');
+const counter = document.getElementById('counter');
+const toastEl = document.getElementById('toast');
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} updateCounter(); }
+function updateCounter() {
+  const n = Object.keys(state).length;
+  counter.textContent = n + ' de ' + VIDEOS.length + ' escolhidos';
+}
+function fmt(t) { return t.toFixed(2) + 's'; }
+
+VIDEOS.forEach((src) => {
+  const item = document.createElement('div');
+  item.className = 'item';
+  const video = document.createElement('video');
+  video.src = src;
+  video.muted = true;
+  video.playsInline = true;
+  video.controls = true;
+  video.preload = 'metadata';
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  const name = document.createElement('div');
+  name.className = 'name';
+  name.title = src;
+  name.textContent = src.split('/').pop();
+  const row = document.createElement('div');
+  row.className = 'row';
+  const pick = document.createElement('button');
+  pick.textContent = 'Usar este momento';
+  const badge = document.createElement('span');
+  badge.className = 'badge';
+  const clearOne = document.createElement('button');
+  clearOne.textContent = '✕';
+  clearOne.title = 'Remover escolha';
+  const download = document.createElement('button');
+  download.textContent = 'Baixar frame';
+
+  function refresh() {
+    const s = state[src];
+    if (s !== undefined) {
+      item.classList.add('chosen');
+      badge.textContent = fmt(s);
+      badge.style.display = '';
+      clearOne.style.display = '';
+      video.currentTime = s;
+    } else {
+      item.classList.remove('chosen');
+      badge.style.display = 'none';
+      clearOne.style.display = 'none';
+    }
+  }
+
+  pick.onclick = () => {
+    state[src] = Math.round(video.currentTime * 100) / 100;
+    save();
+    refresh();
+    toast('Capa escolhida em ' + fmt(state[src]));
+  };
+  clearOne.onclick = () => { delete state[src]; save(); refresh(); };
+  download.onclick = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth || 1280;
+    canvas.height = video.videoHeight || 720;
+    try {
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = src.split('/').pop().replace(/\.mp4$/i, '') + '-' + video.currentTime.toFixed(2) + 's.png';
+      a.click();
+    } catch (e) {
+      toast('Não consegui capturar (abra a página por um servidor local). Use o JSON.');
+    }
+  };
+
+  row.append(pick, badge, clearOne, download);
+  meta.append(name, row);
+  item.append(video, meta);
+  grid.append(item);
+  refresh();
+});
+
+document.getElementById('clear').onclick = () => { state = {}; save(); location.reload(); };
+document.getElementById('copy').onclick = async () => {
+  const text = JSON.stringify(state, null, 2);
+  try { await navigator.clipboard.writeText(text); toast('JSON copiado'); }
+  catch (e) { toast('Não consegui copiar — use Exportar'); }
+};
+document.getElementById('export').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'capas.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+updateCounter();
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Pasta de áudios do portfólio (vinhetas, sound effects, trilhas).
+Coloque os arquivos .mp3 / .wav / .ogg aqui e referencie no HTML como: src="Audio/nome-do-arquivo.mp3"

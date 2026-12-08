@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Juan Carlos — Motion Designer &amp; Video Editor</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&amp;family=Permanent+Marker&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Syne:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            noir: {
+              950: '#09090d',
+              900: '#0f1017',
+              850: '#141620',
+              800: '#1c1f2e',
+              700: '#272c3d'
+            },
+            fire: {
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c'
+            },
+            crimson: {
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c'
+            },
+            vibrantPink: {
+              400: '#f472b6',
+              500: '#ec4899',
+              600: '#db2777'
+            },
+            electric: {
+              yellow: '#facc15',
+              gold: '#eab308',
+              amber: '#f59e0b',
+              lime: '#bef264',
+              cyan: '#06b6d4',
+              blue: '#3b82f6',
+              cobalt: '#2563eb'
+            }
+          },
+          fontFamily: {
+            display: ['Permanent Marker', 'cursive'],
+            doodle: ['Kalam', 'cursive'],
+            heading: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-typography-and-effects">
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #09090d;
+      color: #f3f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .grain-overlay {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    @keyframes float-subtle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    .animate-float { animation: float-subtle 4s ease-in-out infinite; }
+    @keyframes pulse-glow {
+      0%, 100% { filter: drop-shadow(0 0 15px rgba(239, 68, 68, 0.45)); }
+      50% { filter: drop-shadow(0 0 32px rgba(244, 63, 94, 0.8)); }
+    }
+    .glow-fire { animation: pulse-glow 3s infinite ease-in-out; }
+    @keyframes star-twinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.15) rotate(10deg); opacity: 0.85; }
+    }
+    .animate-twinkle { animation: star-twinkle 3s ease-in-out infinite; }
+  </style>
+</head>
+<body class="grain-overlay relative selection:bg-crimson-500 selection:text-white">
+<header class="fixed top-0 left-0 right-0 z-[9999] backdrop-blur-md bg-noir-950/85 border-b border-noir-800/80 transition-all duration-300 pointer-events-auto">
+<div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+<a class="flex items-center gap-2 group cursor-pointer" data-purpose="brand-logo" href="#inicio">
+<span class="font-heading font-black text-2xl tracking-tighter text-white group-hover:text-electric-yellow transition-colors">
+          JUAN CARLOS<span class="text-fire-500">.</span>
+</span>
+</a>
+<div class="flex items-center gap-4 sm:gap-7">
+<nav class="hidden md:flex items-center gap-7 text-sm font-semibold tracking-wide" data-purpose="primary-navigation">
+<a class="text-electric-yellow hover:text-white transition-colors relative py-1 cursor-pointer" href="#inicio"><span data-i18n="nav_home">Home</span><span class="absolute bottom-0 left-0 w-full h-[2px] bg-electric-yellow rounded-full"></span></a>
+<a class="text-zinc-400 hover:text-white transition-colors cursor-pointer" data-i18n="nav_showreel" href="#showreel">Showreel</a>
+<a class="text-zinc-400 hover:text-white transition-colors cursor-pointer" data-i18n="nav_about" href="#sobre">About Me</a>
+<a class="text-zinc-400 hover:text-white transition-colors cursor-pointer" data-i18n="nav_projects" href="#projetos">Projects</a>
+<a class="text-zinc-400 hover:text-white transition-colors cursor-pointer" data-i18n="nav_exp" href="#trajetoria">Experience</a>
+<a class="text-zinc-400 hover:text-white transition-colors cursor-pointer" data-i18n="nav_skills" href="#habilidades">Skills</a>
+<a class="text-zinc-400 hover:text-white transition-colors cursor-pointer" data-i18n="nav_contact" href="#contato">Contact</a>
+</nav>
+<div class="inline-flex items-center bg-noir-900 border border-zinc-700/80 p-1 rounded-full shadow-inner select-none relative z-10" data-purpose="language-toggle" id="lang-switcher">
+<button aria-label="Mudar para Português" class="cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1" id="btn-pt" onclick="setLanguage('pt')"><span>PT</span></button>
+<button aria-label="Switch to English" class="cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 bg-fire-600 text-white shadow-md flex items-center gap-1" id="btn-en" onclick="setLanguage('en')"><span>★</span><span>EN</span></button>
+<button aria-label="Cambiar a Español" class="cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1" id="btn-es" onclick="setLanguage('es')"><span>ES</span></button>
+</div>
+</div>
+<div class="md:hidden flex items-center cursor-pointer" id="mobile-menu-btn" onclick="toggleMobileMenu()">
+<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+</svg>
+</div>
+</div>
+</header>
+<div class="md:hidden fixed inset-0 z-[9998] bg-noir-950/95 backdrop-blur-md flex flex-col justify-between p-6" id="mobile-menu" style="transform: translateX(100%); transition: transform 0.3s ease;">
+<button onclick="closeMobileMenu()" aria-label="Fechar menu" class="absolute top-6 right-6 z-10 w-10 h-10 rounded-full bg-noir-900/90 hover:bg-noir-800 text-white flex items-center justify-center border border-noir-700/60"><span class="text-2xl leading-none">×</span></button>
+<div class="flex flex-col gap-3">
+<button class="w-full text-left $4" onclick="setLanguage('pt')">Português</button>
+<button class="w-full text-left $4" onclick="setLanguage('en')">English</button>
+<button class="w-full text-left $4" onclick="setLanguage('es')">Español</button>
+</div>
+<nav class="flex flex-col gap-1">
+<a onclick="closeMobileMenu()" href="#inicio" class="text-zinc-300 hover:text-white py-2 font-semibold">Home</a>
+<a onclick="closeMobileMenu()" href="#showreel" class="text-zinc-300 hover:text-white py-2 font-semibold">Showreel</a>
+<a onclick="closeMobileMenu()" href="#sobre" class="text-zinc-300 hover:text-white py-2 font-semibold">Sobre Mim</a>
+<a onclick="closeMobileMenu()" href="#projetos" class="text-zinc-300 hover:text-white py-2 font-semibold">Projetos</a>
+<a onclick="closeMobileMenu()" href="#trajetoria" class="text-zinc-300 hover:text-white py-2 font-semibold">Trajetória</a>
+<a onclick="closeMobileMenu()" href="#habilidades" class="text-zinc-300 hover:text-white py-2 font-semibold">Habilidades</a>
+<a onclick="closeMobileMenu()" href="#contato" class="text-zinc-300 hover:text-white py-2 font-semibold">Contato</a>
+</nav>
+</div>
+<section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden" data-purpose="hero-section" id="inicio">
+<div class="absolute -top-24 -left-32 w-96 h-96 bg-fire-600/25 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/4 -right-20 w-[420px] h-[420px] bg-vibrantPink-500/20 rounded-full blur-[110px] pointer-events-none"></div>
+<div class="absolute bottom-10 left-1/3 w-80 h-80 bg-electric-blue/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<div class="lg:col-span-7 flex flex-col justify-center z-10">
+<div class="relative inline-block w-fit mb-2">
+<span class="font-doodle text-2xl sm:text-3xl text-zinc-300 font-bold tracking-wide -rotate-3 inline-block pointer-events-none" data-i18n="hero_greeting">Hey, <span class="text-white">I'm</span></span>
+<svg class="w-8 h-8 text-electric-yellow absolute -bottom-5 right-[-24px] rotate-12 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 40 40">
+<path d="M8 8 C 14 20, 22 28, 30 26"></path>
+<path d="M22 28 L 30 26 L 28 18"></path>
+</svg>
+</div>
+<div class="relative mt-2 mb-4">
+<svg class="w-9 h-9 text-electric-yellow absolute -top-8 left-52 sm:left-72 rotate-12 drop-shadow-md animate-twinkle pointer-events-none" fill="currentColor" viewbox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+<h1 class="font-display text-5xl sm:text-7xl xl:text-8xl tracking-tight text-white uppercase drop-shadow-2xl">
+              JUAN CARLOS
+            </h1>
+<div class="w-56 sm:w-80 h-3.5 bg-gradient-to-r from-fire-500 via-crimson-500 to-electric-yellow rounded-full -rotate-2 mt-2 shadow-lg shadow-fire-500/30 pointer-events-none"></div>
+</div>
+<p class="font-sans text-base sm:text-lg font-medium text-zinc-300 flex items-center flex-wrap gap-2.5 mt-4 mb-4">
+<span class="text-fire-500 font-bold text-sm">★</span>
+<span class="text-white font-bold" data-i18n="hero_role_combined">Motion Designer &amp; Video Editor</span>
+<span class="text-fire-500 font-bold text-sm">★</span>
+</p>
+<p class="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-xl mb-7" data-i18n="hero_desc">Specialized in combining strategic storytelling, Meta Ads, metrics analytics, and high-impact animations. Proven track record with market-leading brands including <strong class="text-zinc-200">Shell, Panasonic, Nintendo Latam, Bic, C6 Bank, and Fini</strong>.</p>
+<div class="flex flex-wrap items-center gap-4 sm:gap-5 relative z-20">
+<a class="cursor-pointer pointer-events-auto inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-fire-600 to-crimson-600 text-white font-extrabold text-sm tracking-wide hover:from-fire-500 hover:to-crimson-500 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-fire-600/30" href="#showreel">
+<svg class="w-4 h-4 fill-current text-white pointer-events-none" viewbox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+<span data-i18n="hero_btn_showreel">Watch Showreel</span>
+</a>
+<a class="cursor-pointer pointer-events-auto inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-noir-850 text-zinc-100 font-bold text-sm tracking-wide border border-zinc-700 hover:border-electric-yellow hover:bg-noir-800 hover:text-white transition-all group" href="#projetos">
+<span data-i18n="hero_btn_projects">View Projects</span>
+<span class="text-electric-yellow group-hover:translate-x-1 transition-transform">★</span>
+</a>
+</div>
+<div class="mt-12 flex items-center gap-6 relative z-20">
+<div class="inline-flex items-center gap-1.5 text-electric-yellow pointer-events-none">
+<svg class="w-7 h-7 -rotate-6 animate-pulse" fill="currentColor" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<span class="font-doodle text-xs font-bold text-zinc-400" data-i18n="hero_creativity_tag">Creativity in every frame</span>
+</div>
+<a class="cursor-pointer pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-noir-850/80 border border-zinc-800 text-zinc-400 text-xs font-mono hover:text-zinc-200 transition-colors" href="#showreel">
+<svg class="w-3.5 h-3.5 text-fire-500 animate-bounce pointer-events-none" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 14l-7 7m0 0l-7-7m7 7V3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span data-i18n="hero_scroll">Scroll Down</span>
+</a>
+<svg class="w-6 h-6 text-crimson-500 rotate-12 pointer-events-none" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path></svg>
+</div>
+</div>
+<div class="lg:col-span-5 relative flex justify-center items-center pointer-events-none">
+<div class="absolute -top-8 sm:-top-10 left-2 sm:left-4 z-20 animate-float pointer-events-none">
+<div class="relative bg-electric-yellow text-noir-950 font-display text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-xl shadow-electric-yellow/30 transform -rotate-6 border-2 border-noir-950 max-w-[190px] leading-tight text-center">
+<span data-i18n="hero_speech">LET'S CREATE SOMETHING AWESOME!</span>
+<div class="absolute -bottom-2 right-6 w-3 h-3 bg-electric-yellow border-b-2 border-r-2 border-noir-950 transform rotate-45"></div>
+</div>
+</div>
+<div class="absolute top-2 right-4 z-20 text-electric-yellow animate-spin pointer-events-none" style="animation-duration: 20s;">
+<svg class="w-11 h-11 drop-shadow-md" fill="currentColor" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+</div>
+<div class="absolute -bottom-4 right-8 z-20 bg-noir-900 border-2 border-fire-500/80 px-3.5 py-2 rounded-xl text-white shadow-2xl flex items-center gap-2 -rotate-6 pointer-events-none">
+<span class="text-fire-500 text-lg">★</span>
+<span class="font-mono text-xs font-bold text-electric-yellow">MOTION &amp; SOCIAL</span>
+</div>
+<div class="absolute bottom-16 -left-6 z-20 text-vibrantPink-500 animate-twinkle pointer-events-none">
+<svg class="w-9 h-9 drop-shadow-lg" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"></path></svg>
+</div>
+<div class="relative w-72 h-72 sm:w-88 sm:h-88 md:w-96 md:h-96 rounded-3xl overflow-hidden border-4 border-fire-500/90 shadow-2xl shadow-fire-600/40 glow-fire bg-gradient-to-tr from-fire-700 via-crimson-600 to-rose-950 pointer-events-auto">
+<div class="absolute inset-0 bg-fire-600/15 mix-blend-overlay z-10 pointer-events-none"></div>
+<img alt="Juan Carlos - Motion Designer &amp; Video Editor" class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQb2QZhSc5H1s2R1S7s6Y-pC3YhOkEO4p6q_-u8JqVPgcFk05eCCYVrNg49cwYCkW6HxfYbrPUD95mxovfLgWaPofrSJBqKcOzTrYte7fcbu4_MuIsS4FfyhRnWKvPIXdhsF77l6g41LBM6YSgtPPDxC4R9cXf0UY6RhiDb6qv4qZx9G-3dP02abLwoz6X9cWV9fST2X1g6Oc801Rd7p4aOPoyzOL5IF8CAUyTykh-JYlJilLWUMdP"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-14 relative" data-purpose="showreel-section" id="showreel">
+<div class="max-w-7xl mx-auto px-5 sm:px-8">
+<div class="relative bg-noir-900 border border-noir-700/80 rounded-3xl p-6 sm:p-10 shadow-2xl overflow-hidden group">
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-fire-600/15 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -left-10 top-0 w-60 h-60 bg-electric-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+<div class="lg:col-span-4 flex flex-col justify-center">
+<div class="flex items-center gap-2 mb-2 text-electric-yellow">
+<svg class="w-6 h-6 fill-current pointer-events-none" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<h2 class="font-display text-2xl sm:text-3xl text-white tracking-wide uppercase" data-i18n="showreel_title">★ SHOWREEL ★</h2>
+</div>
+<p class="text-zinc-300 text-sm sm:text-base leading-relaxed mt-2 mb-6" data-i18n="showreel_desc">A quick glimpse of my animations, commercial motion design, visual rhythm, and passion for telling expressive stories that convert and engage.</p>
+<a class="inline-flex items-center gap-3 text-electric-yellow font-bold text-sm hover:underline group/link cursor-pointer pointer-events-auto" href="https://www.behance.net/SouCarlitos" rel="noopener noreferrer" target="_blank"><span data-i18n="showreel_btn">Watch Now</span><span class="w-7 h-7 rounded-full bg-electric-yellow/20 flex items-center justify-center text-electric-yellow group-hover/link:translate-x-1 transition-transform">▶</span></a>
+</div>
+<div class="lg:col-span-8">
+<div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-zinc-700 bg-noir-950 shadow-inner">
+<video class="w-full h-full object-contain bg-noir-950" controls playsinline preload="metadata" poster="Show/showreel-poster.jpg">
+<source src="Show/showreel-web.mp4" type="video/mp4">
+Seu navegador não suporta vídeo HTML5.
+</video>
+<div class="absolute top-4 left-4 z-20 flex items-center gap-2 pointer-events-none"><span class="w-2.5 h-2.5 rounded-full bg-fire-500 animate-ping"></span><span class="text-xs font-mono tracking-widest text-zinc-200 uppercase font-semibold">SHOWREEL 2026</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 relative" data-purpose="about-section" id="sobre">
+<div class="max-w-7xl mx-auto px-5 sm:px-8">
+<div class="bg-noir-900 border border-noir-700/80 rounded-3xl p-6 sm:p-12 relative overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+<div class="lg:col-span-5 relative flex justify-center">
+<div class="relative w-64 sm:w-72 aspect-square rounded-2xl overflow-hidden border-2 border-fire-500/90 shadow-2xl bg-zinc-900">
+<img alt="Juan Carlos" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4m2hMYMFR839hljYyGhAFspwncV51u6_81EZRWgC-nfWuVIhobQFnHMEg0Mk9TUHSQ1fmvxy6JBYqzyvkHE3h-9koa_SA_gowKmYSj8y4yUFUFPrj4e-UPmCVL6kFYXc_5F1cvTh_aXTiWuEMrNHDsCCPynrCLUQ2PSKPgblromVe_q5KUvZyxOMoN70drdxP8bXNo-PY5CzEpaPXjhPmFcvcmcadlMK_-o1wiYZcvyeMxN7ge5lU" style="transform: scaleX(-1); object-position: center top;"/>
+</div>
+</div>
+<div class="lg:col-span-7">
+<div class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-electric-yellow uppercase tracking-wider mb-2"><span>★</span> <span data-i18n="about_tag">Who I Am</span></div>
+<h2 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-tight mb-4" data-i18n="about_title">ABOUT ME</h2>
+<p class="text-zinc-200 font-semibold text-base sm:text-lg mb-2">Juan Carlos de Almeida Roman</p>
+<p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-4" data-i18n="about_p1">Passionate about bridging analytical thinking with cinematic aesthetics. My mission is to bring ideas to motion, crafting high-retention campaigns that truly connect brands with their audiences.</p>
+<p class="text-zinc-400 text-sm leading-relaxed mb-5" data-i18n="about_p2">Graduated in <strong>Audiovisual Production</strong> (USCS) and <strong>Digital Media Specialist</strong> (Colégio Pentágono). This hybrid background allows me to plan and execute from Meta Ads strategy and scripts to final animation in After Effects and optimized delivery.</p>
+<div class="flex flex-wrap items-center gap-4 relative z-20">
+<a class="cursor-pointer pointer-events-auto inline-flex items-center gap-2 px-5 py-3 rounded-full bg-noir-850 hover:bg-noir-800 text-zinc-200 border border-zinc-700 font-bold text-xs uppercase tracking-wider transition-all" href="https://www.behance.net/SouCarlitos" rel="noopener noreferrer" target="_blank"><span data-i18n="about_btn_behance">VIEW BEHANCE</span><span class="text-electric-yellow">↗</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 relative" data-purpose="featured-projects" id="projetos">
+<div class="max-w-7xl mx-auto px-5 sm:px-8">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+<div>
+<div class="flex items-center gap-3">
+<h2 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-tight" data-i18n="proj_title">FEATURED PROJECTS</h2>
+<svg class="w-6 h-6 text-electric-yellow animate-twinkle pointer-events-none" fill="currentColor" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+</div>
+<p class="text-zinc-400 text-sm mt-1" data-i18n="proj_subtitle">Curated selection of motion graphics, paid media campaigns, storytelling, and corporate films.</p>
+</div>
+<a class="cursor-pointer pointer-events-auto inline-flex items-center gap-2 text-fire-500 hover:text-white font-bold text-sm tracking-wide transition-colors group" href="motion-design.html"><span data-i18n="proj_all">View All Projects</span><span class="group-hover:translate-x-1 transition-transform">★</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<a class="cursor-pointer pointer-events-auto bg-noir-900 rounded-2xl border border-noir-700/80 p-3.5 hover:border-fire-500/80 transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between block" data-purpose="project-card" href="motion-design.html">
+<div>
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-fire-600 to-crimson-700 relative flex items-center justify-center p-4">
+<div class="text-center font-display text-2xl font-black text-white tracking-wider rotate-[-4deg] drop-shadow-md">MOTION DESIGN</div>
+<span class="absolute top-2.5 right-2.5 bg-noir-950/85 backdrop-blur-sm text-electric-yellow text-[10px] font-mono font-bold px-2 py-0.5 rounded-full flex items-center gap-1"><span>★</span> Motion Graphics</span>
+</div>
+<div class="pt-3.5 pb-1">
+<h3 class="font-heading font-black text-base text-white tracking-wide group-hover:text-fire-500 transition-colors" data-i18n="proj1_title">DIGITAL CAMPAIGNS</h3>
+<p class="text-zinc-400 text-xs mt-0.5" data-i18n="proj1_desc">Meta Ads, high-conversion creative assets, and dynamic motion design for leading brands</p>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between border-t border-zinc-800/80 mt-2"><span class="text-[11px] font-mono text-zinc-400">After Effects</span><span class="text-fire-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-xs font-mono font-bold flex items-center gap-1">View Projects →</span></div>
+</a>
+<a class="cursor-pointer pointer-events-auto bg-noir-900 rounded-2xl border border-noir-700/80 p-3.5 hover:border-electric-yellow/80 transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between block" data-purpose="project-card" href="edicao-videos.html">
+<div>
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-amber-500 via-orange-600 to-fire-600 relative flex items-center justify-center p-4">
+<div class="w-24 h-16 rounded-lg border-2 border-noir-950 bg-electric-yellow flex flex-col items-center justify-center shadow-lg"><span class="text-base text-noir-950 font-black">★ ★</span><span class="text-[10px] font-display text-noir-950 tracking-wider">CREATOR</span></div>
+<span class="absolute top-2.5 right-2.5 bg-noir-950/85 backdrop-blur-sm text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full flex items-center gap-1"><span>★</span> Videos &amp; Reels</span>
+</div>
+<div class="pt-3.5 pb-1">
+<h3 class="font-heading font-black text-base text-white tracking-wide group-hover:text-electric-yellow transition-colors" data-i18n="proj2_title">VIDEO EDITING</h3>
+<p class="text-zinc-400 text-xs mt-0.5" data-i18n="proj2_desc">Dynamic pacing, fast cuts, and high-retention storytelling crafted for TikTok and Instagram</p>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between border-t border-zinc-800/80 mt-2"><span class="text-[11px] font-mono text-zinc-400">Premiere Pro • After Effects</span><span class="text-electric-yellow group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-xs font-mono font-bold flex items-center gap-1">View Category →</span></div>
+</a>
+<a class="cursor-pointer pointer-events-auto bg-noir-900 rounded-2xl border border-noir-700/80 p-3.5 hover:border-electric-blue/80 transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between block" data-purpose="project-card" href="design-grafico.html">
+<div>
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 relative flex items-center justify-center p-4">
+<div class="text-center">
+<svg class="w-10 h-10 text-white mx-auto drop-shadow-md" fill="currentColor" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<p class="text-white font-display text-xs tracking-wider uppercase mt-1">BRANDING</p>
+</div>
+<span class="absolute top-2.5 right-2.5 bg-noir-950/85 backdrop-blur-sm text-cyan-300 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full flex items-center gap-1"><span>★</span> Design &amp; Brand</span>
+</div>
+<div class="pt-3.5 pb-1">
+<h3 class="font-heading font-black text-base text-white tracking-wide group-hover:text-electric-blue transition-colors" data-i18n="proj3_title">GRAPHIC DESIGN</h3>
+<p class="text-zinc-400 text-xs mt-0.5" data-i18n="proj3_desc">Visual identity, key visuals, kinetic typography, brand guidelines, and high-impact art direction</p>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between border-t border-zinc-800/80 mt-2"><span class="text-[11px] font-mono text-zinc-400">Photoshop • Illustrator</span><span class="text-electric-blue group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-xs font-mono font-bold flex items-center gap-1">View Projects →</span></div>
+</a>
+</div>
+</div>
+</section>
+<section class="py-14 relative" data-purpose="experience-section" id="trajetoria">
+<div class="max-w-7xl mx-auto px-5 sm:px-8">
+<div class="bg-noir-900/90 border border-noir-700/80 rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 text-fire-500/10 pointer-events-none">
+<svg class="w-48 h-48" fill="currentColor" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-8 border-b border-zinc-800/80 gap-4">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-tight" data-i18n="exp_title">CAREER &amp; EXPERIENCE</h2>
+<span class="text-fire-500 text-2xl font-bold">★</span>
+</div>
+<p class="text-zinc-400 text-xs sm:text-sm mt-1 font-mono uppercase tracking-wider" data-i18n="exp_subtitle">Professional History &amp; Portfolio of Accounts</p>
+</div>
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-fire-500/15 border border-fire-500/30 text-fire-400 text-xs font-mono font-bold"><span>★</span> <span data-i18n="exp_badge">+4 Years of Experience in Audiovisual &amp; Media</span></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+<div class="bg-noir-850 border border-zinc-800/90 rounded-2xl p-5 hover:border-fire-500/60 transition-colors">
+<div class="flex items-start justify-between gap-4 mb-2">
+<div>
+<span class="text-xs font-mono text-fire-500 font-bold uppercase tracking-wider" data-i18n="exp1_tag">EDTECH &amp; CORPORATE EDUCATION</span>
+<h3 class="font-heading font-black text-lg text-white mt-0.5">Zoom Educação Corporativa</h3>
+<p class="text-zinc-300 text-sm font-medium" data-i18n="exp1_role">Corporate Education / Audiovisual</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-fire-500/20 text-fire-500 flex items-center justify-center font-bold text-sm">★</span>
+</div>
+<p class="text-zinc-400 text-xs leading-relaxed mb-3" data-i18n="exp1_desc">Motion design asset creation and social media strategies for large-scale enterprise training and internal communications.</p>
+<div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800 text-[11px] font-mono text-zinc-300"><span class="text-electric-yellow font-bold" data-i18n="brand_label">Brands:</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">Shell</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">Panasonic</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">Whirlpool</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">Lubrax</span></div>
+</div>
+<div class="bg-noir-850 border border-zinc-800/90 rounded-2xl p-5 hover:border-electric-yellow/60 transition-colors">
+<div class="flex items-start justify-between gap-4 mb-2">
+<div>
+<span class="text-xs font-mono text-electric-yellow font-bold uppercase tracking-wider" data-i18n="exp2_tag">Global Agency</span>
+<h3 class="font-heading font-black text-lg text-white mt-0.5">Mindgruve</h3>
+<p class="text-zinc-300 text-sm font-medium" data-i18n="exp2_role">Motion Designer &amp; Social Media</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-electric-yellow/20 text-electric-yellow flex items-center justify-center font-bold text-sm">★</span>
+</div>
+<p class="text-zinc-400 text-xs leading-relaxed mb-3" data-i18n="exp2_desc">Development of dynamic social campaigns, promo animations, and performance ads targeted at community engagement.</p>
+<div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800 text-[11px] font-mono text-zinc-300"><span class="text-electric-yellow font-bold" data-i18n="brand_label">Brands:</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">Nintendo Latam</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">Bic</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">Sunny Brinquedos</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">MANN-FILTER</span></div>
+</div>
+<div class="bg-noir-850 border border-zinc-800/90 rounded-2xl p-5 hover:border-electric-blue/60 transition-colors">
+<div class="flex items-start justify-between gap-4 mb-2">
+<div>
+<span class="text-xs font-mono text-electric-blue font-bold uppercase tracking-wider" data-i18n="exp3_tag">Communication Agency</span>
+<h3 class="font-heading font-black text-lg text-white mt-0.5">Amper</h3>
+<p class="text-zinc-300 text-sm font-medium" data-i18n="exp3_role">Integrated Campaigns &amp; Retail</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-electric-blue/20 text-electric-blue flex items-center justify-center font-bold text-sm">★</span>
+</div>
+<p class="text-zinc-400 text-xs leading-relaxed mb-3" data-i18n="exp3_desc">Production of corporate branding graphics, key visuals, motion branding, and high-impact campaigns for retail and fintech.</p>
+<div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800 text-[11px] font-mono text-zinc-300"><span class="text-electric-yellow font-bold" data-i18n="brand_label">Brands:</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">Fini</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">C6 Bank</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">Havan</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">Fundação Pró-Sangue</span></div>
+</div>
+<div class="bg-noir-850 border border-zinc-800/90 rounded-2xl p-5 hover:border-vibrantPink-500/60 transition-colors">
+<div class="flex items-start justify-between gap-4 mb-2">
+<div>
+<span class="text-xs font-mono text-vibrantPink-500 font-bold uppercase tracking-wider" data-i18n="exp4_tag">EdTech &amp; Higher Education</span>
+<h3 class="font-heading font-black text-lg text-white mt-0.5">Alumia Educacional</h3>
+<p class="text-zinc-300 text-sm font-medium" data-i18n="exp4_role">Audiovisual &amp; Motion Design</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-vibrantPink-500/20 text-vibrantPink-500 flex items-center justify-center font-bold text-sm">★</span>
+</div>
+<p class="text-zinc-400 text-xs leading-relaxed mb-3" data-i18n="exp4_desc">Audiovisual editing, academic motion design, and interactive vignettes for international postgraduate and certification programs.</p>
+<div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800 text-[11px] font-mono text-zinc-300"><span class="text-electric-yellow font-bold" data-i18n="brand_label">Brands:</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">ESPM</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">UX Design Institute</span><span class="px-2 py-0.5 rounded bg-noir-800 text-zinc-200">Saint Leo University</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-14 relative" data-purpose="skills-section" id="habilidades">
+<div class="max-w-7xl mx-auto px-5 sm:px-8">
+<div class="bg-noir-900/90 border border-noir-700/80 rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+<div class="flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="w-full md:w-auto text-left">
+<div class="relative inline-block">
+<h2 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-tight" data-i18n="skills_title">SKILLS &amp; TOOLS</h2>
+<div class="w-full h-3 bg-gradient-to-r from-fire-500 via-electric-yellow to-crimson-500 -mt-1 rounded-full pointer-events-none"></div>
+</div>
+<p class="text-zinc-400 text-xs mt-2 font-mono uppercase tracking-wider" data-i18n="skills_subtitle">Production Stack &amp; Creative Tools</p>
+</div>
+<div class="grid grid-cols-3 sm:grid-cols-6 gap-4 sm:gap-6 w-full md:w-auto">
+<div class="flex flex-col items-center gap-2 group cursor-default">
+<div class="relative w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-xl transition-all shadow-md group-hover:scale-110" style="background-color: #00005B; border: 2px solid #9999FF; color: #9999FF; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">Ae</div>
+<span class="text-[11px] font-semibold text-zinc-300 text-center leading-tight">After<br/>Effects</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-default">
+<div class="relative w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-xl transition-all shadow-md group-hover:scale-110" style="background-color: #00005B; border: 2px solid #9999FF; color: #9999FF; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">Pr</div>
+<span class="text-[11px] font-semibold text-zinc-300 text-center leading-tight">Premiere<br/>Pro</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-default">
+<div class="relative w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-xl transition-all shadow-md group-hover:scale-110" style="background-color: #001E36; border: 2px solid #31A8FF; color: #31A8FF; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">Ps</div>
+<span class="text-[11px] font-semibold text-zinc-300 text-center leading-tight">Adobe<br/>Photoshop</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-default">
+<div class="relative w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-xl transition-all shadow-md group-hover:scale-110" style="background-color: #300; border: 2px solid #FF9A00; color: #FF9A00; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">Ai</div>
+<span class="text-[11px] font-semibold text-zinc-300 text-center leading-tight">Adobe<br/>Illustrator</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-default">
+<div class="relative w-14 h-14 rounded-2xl bg-noir-850 border border-blue-500/60 flex items-center justify-center transition-all shadow-md group-hover:scale-110 group-hover:border-blue-400">
+<svg class="w-8 h-8 text-[#0081FB] fill-current" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.33 13.52c-1.04 0-1.92-.61-2.45-1.5-.7 1.05-1.8 1.5-2.88 1.5-1.88 0-3.35-1.42-3.35-3.52 0-2.15 1.52-3.53 3.42-3.53 1.06 0 2.11.45 2.81 1.5.53-.89 1.41-1.5 2.45-1.5 1.77 0 3.02 1.38 3.02 3.53 0 2.1-1.25 3.52-3.02 3.52zm-5.33-2.02c.98 0 1.63-.78 1.63-1.5s-.65-1.5-1.63-1.5c-.95 0-1.6.78-1.6 1.5s.65 1.5 1.6 1.5zm5.33 0c.95 0 1.6-.78 1.6-1.5s-.65-1.5-1.6-1.5c-.98 0-1.63.78-1.63 1.5s.65 1.5 1.63 1.5z"></path></svg>
+</div>
+<span class="text-[11px] font-semibold text-zinc-300 text-center leading-tight" data-i18n="skill_meta">Meta Ads &amp;<br/>Business</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-default">
+<div class="relative w-14 h-14 rounded-2xl bg-noir-850 border border-electric-yellow/60 flex items-center justify-center transition-all shadow-md group-hover:scale-110 group-hover:border-electric-yellow">
+<svg class="w-7 h-7 text-electric-yellow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+</div>
+<span class="text-[11px] font-semibold text-zinc-300 text-center leading-tight" data-i18n="skill_metrics">Metrics &amp;<br/>Planning</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="pt-16 pb-12 bg-noir-950 border-t border-noir-800 relative overflow-hidden" data-purpose="footer-contact" id="contato">
+<div class="absolute bottom-0 right-0 w-96 h-96 bg-fire-600/15 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-10 left-10 w-72 h-72 bg-electric-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-12 border-b border-zinc-800/80">
+<div class="lg:col-span-7"><div class="inline-block relative"><h2 class="font-display text-4xl sm:5xl lg:text-6xl text-white uppercase tracking-tight leading-none" data-i18n="footer_title">LET'S CONNECT AND BUILD SOMETHING <span class="text-electric-yellow">IMPACTFUL</span>!</h2></div></div>
+<div class="lg:col-span-5 flex flex-col sm:items-end gap-4">
+<div class="inline-flex items-center gap-2 text-zinc-400 text-xs font-mono mb-2"><span class="text-electric-yellow">★</span><span data-i18n="footer_location">São Paulo - Brazil • On-site, Hybrid, Remote</span></div>
+<div class="flex flex-wrap items-center gap-3 sm:justify-end relative z-20" data-purpose="social-links">
+<a aria-label="E-mail" class="cursor-pointer pointer-events-auto group flex items-center gap-2 px-4 py-2.5 rounded-xl bg-noir-900 border border-zinc-700/80 hover:border-electric-yellow hover:bg-noir-850 hover:-translate-y-0.5 transition-all text-zinc-300 hover:text-white shadow-md" href="mailto:jcroksn.2002@gmail.com" title="E-mail"><svg class="w-4 h-4 text-electric-yellow pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="font-mono text-xs font-semibold">E-mail</span></a>
+<a aria-label="WhatsApp" class="cursor-pointer pointer-events-auto group flex items-center gap-2 px-4 py-2.5 rounded-xl bg-noir-900 border border-zinc-700/80 hover:border-emerald-500 hover:bg-noir-850 hover:-translate-y-0.5 transition-all text-zinc-300 hover:text-white shadow-md" href="https://wa.me/5511968644983" rel="noopener noreferrer" target="_blank" title="WhatsApp"><svg class="w-4 h-4 text-crimson-500 fill-current pointer-events-none" viewbox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg><span class="font-mono text-xs font-semibold">WhatsApp</span></a>
+<a aria-label="Behance" class="cursor-pointer pointer-events-auto group flex items-center gap-2 px-4 py-2.5 rounded-xl bg-noir-900 border border-zinc-700/80 hover:border-electric-blue hover:bg-noir-850 hover:-translate-y-0.5 transition-all text-zinc-300 hover:text-white shadow-md" href="https://www.behance.net/SouCarlitos" rel="noopener noreferrer" target="_blank" title="Behance"><svg class="w-4 h-4 text-electric-blue fill-current pointer-events-none" viewbox="0 0 24 24"><path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-4.913 3-3.682 0-5.813-2.822-5.813-6.223 0-3.714 2.457-6.177 5.613-6.177 3.526 0 5.419 2.502 5.143 6.308h-7.794c.068 1.956 1.341 3.254 3.018 3.254 1.247 0 2.146-.612 2.531-1.574l2.215 1.412zm-4.939-5.32c-.06-1.523-.974-2.455-2.285-2.455-1.326 0-2.247.904-2.41 2.455h4.695zm-14.787 5.32h-4v-14h5.242c3.277 0 4.758 1.637 4.758 3.88 0 1.321-.577 2.415-1.782 3.023 1.614.52 2.378 1.884 2.378 3.447 0 2.457-1.761 3.65-4.596 3.65h-2zm-1.074-8.791h1.996c1.191 0 1.972-.511 1.972-1.632 0-1.082-.767-1.577-1.936-1.577h-2.032v3.209zm0 5.791h2.244c1.332 0 2.222-.572 2.222-1.767 0-1.233-.905-1.813-2.248-1.813h-2.218v3.58z"></path></svg><span class="font-mono text-xs font-semibold">Behance</span></a>
+<a aria-label="LinkedIn" class="cursor-pointer pointer-events-auto group flex items-center gap-2 px-4 py-2.5 rounded-xl bg-noir-900 border border-zinc-700/80 hover:border-cyan-400 hover:bg-noir-850 hover:-translate-y-0.5 transition-all text-zinc-300 hover:text-white shadow-md" href="https://www.linkedin.com/in/juancarlosalmeidaroman/" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg class="w-4 h-4 text-cyan-400 fill-current pointer-events-none" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg><span class="font-mono text-xs font-semibold">LinkedIn</span></a>
+<a aria-label="Instagram" class="cursor-pointer pointer-events-auto group flex items-center gap-2 px-4 py-2.5 rounded-xl bg-noir-900 border border-zinc-700/80 hover:border-crimson-500 hover:bg-noir-850 hover:-translate-y-0.5 transition-all text-zinc-300 hover:text-white shadow-md" href="https://www.instagram.com/soucarlitos_" rel="noopener noreferrer" target="_blank" title="Instagram"><svg class="w-4 h-4 text-crimson-500 fill-current pointer-events-none" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg><span class="font-mono text-xs font-semibold">Instagram</span></a>
+</div>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-400 font-mono gap-4"><p class="w-full text-center text-xs text-zinc-400 font-mono" data-i18n="footer_copy">© 2025 Juan Carlos de Almeida Roman. All rights reserved.</p></div>
+</div>
+</footer>
+<script>
+  const i18nData = {
+    en: {
+      doc_title: "Juan Carlos — Motion Designer & Video Editor",
+      nav_home: "Home",
+      nav_showreel: "Showreel",
+      nav_about: "About Me",
+      nav_projects: "Projects",
+      nav_exp: "Experience",
+      nav_skills: "Skills",
+      nav_contact: "Contact",
+      hero_greeting: 'Hey, <span class="text-white">I\'m</span>',
+      hero_role_combined: "Motion Designer & Video Editor",
+      hero_desc: 'Specialized in combining strategic storytelling, Meta Ads, metrics analytics, and high-impact animations. Proven track record with market-leading brands including <strong class="text-zinc-200">Shell, Panasonic, Nintendo Latam, Bic, C6 Bank, and Fini</strong>.',
+      hero_btn_showreel: "Watch Showreel",
+      hero_btn_projects: "View Projects",
+      hero_creativity_tag: "Creativity in every frame",
+      hero_scroll: "Scroll Down",
+      hero_speech: "LET'S CREATE SOMETHING AWESOME!",
+      showreel_title: "★ SHOWREEL ★",
+      showreel_desc: "A quick glimpse of my animations, commercial motion design, visual rhythm, and passion for telling expressive stories that convert and engage.",
+      showreel_btn: "Watch Now",
+      reel_tag: "2025 REEL • 4K",
+      about_tag: "Who I Am",
+      about_title: "ABOUT ME",
+      about_p1: 'Passionate about bridging analytical thinking with cinematic aesthetics. My mission is to bring ideas to motion, crafting high-retention campaigns that truly connect brands with their audiences.',
+      about_p2: 'Graduated in <strong>Audiovisual Production</strong> (USCS) and <strong>Digital Media Specialist</strong> (Colégio Pentágono). This hybrid background allows me to plan and execute from Meta Ads strategy and scripts to final animation in After Effects and optimized delivery.',
+      about_btn_behance: "VIEW BEHANCE",
+      proj_title: "FEATURED PROJECTS",
+      proj_subtitle: "Curated selection of motion graphics, paid media campaigns, storytelling, and corporate films.",
+      proj_all: "View All Projects",
+      proj1_title: "DIGITAL CAMPAIGNS",
+      proj1_desc: "Meta Ads, high-conversion creative assets, and dynamic motion design for leading brands",
+      proj2_title: "VIDEO EDITING",
+      proj2_desc: "Dynamic pacing, fast cuts, and high-retention storytelling crafted for TikTok and Instagram",
+      proj3_title: "GRAPHIC DESIGN",
+      proj3_desc: "Visual identity, key visuals, kinetic typography, brand guidelines, and high-impact art direction",
+      exp_title: "CAREER & EXPERIENCE",
+      exp_subtitle: "Professional History & Portfolio of Accounts",
+      exp_badge: "+4 Years of Experience in Audiovisual & Media",
+      exp1_tag: "EDTECH & CORPORATE EDUCATION",
+      exp1_role: "Corporate Education / Audiovisual",
+      exp1_desc: "Motion design asset creation and social media strategies for large-scale enterprise training and internal communications.",
+      exp2_tag: "Global Agency",
+      exp2_role: "Motion Designer & Social Media",
+      exp2_desc: "Development of dynamic social campaigns, promo animations, and performance ads targeted at community engagement.",
+      exp3_tag: "Communication Agency",
+      exp3_role: "Integrated Campaigns & Retail",
+      exp3_desc: "Production of corporate branding graphics, key visuals, motion branding, and high-impact campaigns for retail and fintech.",
+      exp4_tag: "EdTech & Higher Education",
+      exp4_role: "Audiovisual & Motion Design",
+      exp4_desc: "Audiovisual editing, academic motion design, and interactive vignettes for international postgraduate and certification programs.",
+      brand_label: "Brands:",
+      skills_title: "SKILLS & TOOLS",
+      skills_subtitle: "Production Stack & Creative Tools",
+      skill_meta: "Meta Ads &<br>Business",
+      skill_metrics: "Metrics &<br>Planning",
+      footer_title: 'LET\'S CONNECT AND BUILD SOMETHING <span class="text-electric-yellow">IMPACTFUL</span>!',
+      footer_location: "São Paulo - Brazil • On-site, Hybrid, Remote",
+      footer_copy: "© 2025 Juan Carlos de Almeida Roman. All rights reserved."
+    },
+    pt: {
+      doc_title: "Juan Carlos — Motion Designer & Editor de Vídeo",
+      nav_home: "Início",
+      nav_showreel: "Showreel",
+      nav_about: "Sobre Mim",
+      nav_projects: "Projetos",
+      nav_exp: "Trajetória",
+      nav_skills: "Habilidades",
+      nav_contact: "Contato",
+      hero_greeting: 'Oi, <span class="text-white">eu sou</span>',
+      hero_role_combined: "Motion Designer & Editor de Vídeo",
+      hero_desc: 'Especialista em unir planejamento estratégico, Meta Ads, análise de métricas e animações impactantes. Histórico com marcas como <strong class="text-zinc-200">Shell, Panasonic, Nintendo Latam, Bic, C6 Bank e Fini</strong>.',
+      hero_btn_showreel: "Assistir Showreel",
+      hero_btn_projects: "Ver Projetos",
+      hero_creativity_tag: "Criatividade em cada frame",
+      hero_scroll: "Role para baixo",
+      hero_speech: "VAMOS CRIAR ALGO INCRÍVEL!",
+      showreel_title: "★ SHOWREEL ★",
+      showreel_desc: "Uma prévia rápida das minhas animações, motion design comercial, ritmo visual e paixão por contar histórias expressivas que convertem e engajam.",
+      showreel_btn: "Assistir Agora",
+      reel_tag: "2025 REEL • 4K",
+      about_tag: "Quem Sou Eu",
+      about_title: "SOBRE MIM",
+      about_p1: 'Apaixonado por unir pensamento analítico e estética cinematográfica. Minha missão é dar movimento a ideias, criando campanhas de alta retenção que conectam marcas e comunidades.',
+      about_p2: 'Formado em <strong>Produção Audiovisual</strong> (USCS) e <strong>Técnico em Mídias Digitais</strong> (Colégio Pentágono). Essa formação híbrida me permite planejar e executar da estratégia ao After Effects.',
+      about_btn_behance: "VER BEHANCE",
+      proj_title: "PROJETOS EM DESTAQUE",
+      proj_subtitle: "Seleção de motion graphics, campanhas de mídias pagas, narrativas e vídeos corporativos.",
+      proj_all: "Ver Todos os Projetos",
+      proj1_title: "CAMPANHAS DIGITAIS",
+      proj1_desc: "Meta Ads, criativos de alta conversão e motion para grandes marcas",
+      proj2_title: "EDIÇÃO DE VÍDEO",
+      proj2_desc: "Animações dinâmicas, edição ágil e retenção para TikTok e Instagram",
+      proj3_title: "DESIGN GRÁFICO",
+      proj3_desc: "Design visual, peças gráficas, tipografia cinética e manuais de marca",
+      exp_title: "TRAJETÓRIA & EXPERIÊNCIA",
+      exp_subtitle: "Histórico Profissional & Contas Atendidas",
+      exp_badge: "+4 Anos de Experiência em Audiovisual & Mídias",
+      exp1_tag: "EDTECH & EDUCAÇÃO CORPORATIVA",
+      exp1_role: "Educação Corporativa / Audiovisual",
+      exp1_desc: "Criação de conteúdos em motion design e estratégias de mídias para treinamentos corporativos de alta escala e comunicação interna.",
+      exp2_tag: "Agência Global",
+      exp2_role: "Motion Designer & Social Media",
+      exp2_desc: "Desenvolvimento de campanhas sociais dinâmicas, animações promocionais e anúncios de performance voltados ao engajamento de comunidades.",
+      exp3_tag: "Agência de Comunicação",
+      exp3_role: "Campanhas Integradas & Varejo",
+      exp3_desc: "Produção de peças gráficas institucionais, key visuals, animações de marca e campanhas de impacto para varejo e financeiro.",
+      exp4_tag: "EdTech & Ensino Superior",
+      exp4_role: "Audiovisual & Motion Design",
+      exp4_desc: "Edição audiovisual, motion design acadêmico e vinhetas interativas para programas internacionais de pós-graduação e certificação.",
+      brand_label: "Marcas:",
+      skills_title: "HABILIDADES & FERRAMENTAS",
+      skills_subtitle: "Ferramentas & Stack de Produção",
+      skill_meta: "Meta Ads &<br>Business",
+      skill_metrics: "Métricas &<br>Planejamento",
+      footer_title: 'VAMOS CONECTAR E CRIAR ALGO DE <span class="text-electric-yellow">IMPACTO</span>!',
+      footer_location: "São Paulo - Brasil • Presencial, Híbrido, Remoto",
+      footer_copy: "© 2025 Juan Carlos de Almeida Roman. Todos os direitos reservados."
+    },
+    es: {
+      doc_title: "Juan Carlos — Motion Designer & Editor de Video",
+      nav_home: "Inicio",
+      nav_showreel: "Showreel",
+      nav_about: "Sobre Mí",
+      nav_projects: "Proyectos",
+      nav_exp: "Experiencia",
+      nav_skills: "Habilidades",
+      nav_contact: "Contacto",
+      hero_greeting: '¡Hola, <span class="text-white">soy</span>',
+      hero_role_combined: "Motion Designer & Editor de Video",
+      hero_desc: 'Especializado en combinar narración estratégica, Meta Ads, análisis de métricas y animaciones de alto impacto. Historial con marcas líderes como <strong class="text-zinc-200">Shell, Panasonic, Nintendo Latam, Bic, C6 Bank y Fini</strong>.',
+      hero_btn_showreel: "Ver Showreel",
+      hero_btn_projects: "Ver Proyectos",
+      hero_creativity_tag: "Creatividad en cada fotograma",
+      hero_scroll: "Deslizar hacia abajo",
+      hero_speech: "¡CREEMOS ALGO INCREÍBLE!",
+      showreel_title: "★ SHOWREEL ★",
+      showreel_desc: "Un breve vistazo a mis animaciones, motion design comercial, ritmo visual y pasión por contar historias que convierten y cautivan.",
+      showreel_btn: "Ver Ahora",
+      reel_tag: "2025 REEL • 4K",
+      about_tag: "Quién Soy",
+      about_title: "SOBRE MÍ",
+      about_p1: 'Apasionado por unir el pensamiento analítico con la estética cinematográfica. Mi misión es dar movimiento a las ideas, creando campañas de alta retención que conectan marcas con sus audiencias.',
+      about_p2: 'Titulado en <strong>Producción Audiovisual</strong> (USCS) y <strong>Especialista en Medios Digitales</strong> (Colégio Pentágono). Esta formación híbrida me permite planificar y ejecutar desde guiones hasta la animación en After Effects.',
+      about_btn_behance: "VER BEHANCE",
+      proj_title: "PROYECTOS DESTACADOS",
+      proj_subtitle: "Selección de motion graphics, campañas de medios pagos, narrativa y videos corporativos.",
+      proj_all: "Ver Todos los Proyectos",
+      proj1_title: "CAMPAÑAS DIGITALES",
+      proj1_desc: "Meta Ads, creativos de alta conversión y motion design para marcas líderes",
+      proj2_title: "EDICIÓN DE VIDEO",
+      proj2_desc: "Animación dinámica, edición ágil y alta retención para TikTok e Instagram",
+      proj3_title: "DISEÑO GRÁFICO",
+      proj3_desc: "Diseño visual, guías de marca, tipografía cinética y piezas gráficas",
+      exp_title: "CARRERA + EXPERIENCIA",
+      exp_subtitle: "Historial Profesional & Portafolio de Cuentas",
+      exp_badge: "+4 Años de Experiencia en Audiovisual y Medios",
+      exp1_tag: "EDTECH & EDUCACIÓN CORPORATIVA",
+      exp1_role: "Educación Corporativa / Audiovisual",
+      exp1_desc: "Creación de contenidos en motion design y estrategias de redes sociales para capacitaciones corporativas a gran escala y comunicación interna.",
+      exp2_tag: "Agencia Global",
+      exp2_role: "Motion Designer & Social Media",
+      exp2_desc: "Desarrollo de campañas dinámicas en redes, animaciones promocionales y anuncios de rendimiento orientados al engagement de comunidades.",
+      exp3_tag: "Agencia de Comunicación",
+      exp3_role: "Campañas Integradas & Retail",
+      exp3_desc: "Producción de piezas gráficas institucionales, key visuals, motion branding y campañas de impacto para el sector minorista y fintech.",
+      exp4_tag: "EdTech & Educación Superior",
+      exp4_role: "Audiovisual & Motion Design",
+      exp4_desc: "Edición audiovisual, motion design académico y viñetas interactivas para programas internacionales de posgrado y certificación.",
+      brand_label: "Marcas:",
+      skills_title: "HABILIDADES & HERRAMIENTAS",
+      skills_subtitle: "Stack de Producción & Herramientas Creativas",
+      skill_meta: "Meta Ads &<br>Business",
+      skill_metrics: "Métricas &<br>Planificación",
+      footer_title: '¡CONECTEMOS Y CREEMOS ALGO DE <span class="text-electric-yellow">IMPACTO</span>!',
+      footer_location: "São Paulo - Brasil • Presencial, Híbrido, Remoto",
+      footer_copy: "© 2025 Juan Carlos de Almeida Roman. Todos los derechos reservados."
+    }
+  };
+
+  function setLanguage(lang) {
+    const data = i18nData[lang] || i18nData['en'];
+    document.documentElement.lang = lang;
+    document.title = data.doc_title;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (data[key]) {
+        el.innerHTML = data[key];
+      }
+    });
+    const btnPt = document.getElementById('btn-pt');
+    const btnEn = document.getElementById('btn-en');
+    const btnEs = document.getElementById('btn-es');
+    const activeClass = 'cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 bg-fire-600 text-white shadow-md flex items-center gap-1';
+    const inactiveClass = 'cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1';
+    if (btnPt && btnEn && btnEs) {
+      btnPt.className = inactiveClass; btnPt.innerHTML = '<span>PT</span>';
+      btnEn.className = inactiveClass; btnEn.innerHTML = '<span>EN</span>';
+      btnEs.className = inactiveClass; btnEs.innerHTML = '<span>ES</span>';
+      if (lang === 'en') { btnEn.className = activeClass; btnEn.innerHTML = '<span>★</span><span>EN</span>'; }
+      else if (lang === 'pt') { btnPt.className = activeClass; btnPt.innerHTML = '<span>★</span><span>PT</span>'; }
+      else if (lang === 'es') { btnEs.className = activeClass; btnEs.innerHTML = '<span>★</span><span>ES</span>'; }
+    }
+    try { localStorage.setItem('portfolio_lang', lang); } catch(e) {}
+  }
+
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    if (!menu) return;
+    const isOpen = menu.dataset.open === 'true';
+    menu.dataset.open = isOpen ? 'false' : 'true';
+    menu.style.transform = isOpen ? 'translateX(100%)' : 'translateX(0)';
+    document.body.style.overflow = isOpen ? '' : 'hidden';
+  }
+
+  function closeMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    if (!menu) return;
+    menu.dataset.open = 'false';
+    menu.style.transform = 'translateX(100%)';
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    let savedLang = 'en';
+    try { savedLang = localStorage.getItem('portfolio_lang') || 'en'; } catch(e) {}
+    setLanguage(savedLang);
+  });
+</script>
+</body>
+</html>
+

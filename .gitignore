@@ -1,0 +1,25 @@
+# --- pastas de backup / cache ---
+Backup/
+showreel/.transcode-cache/
+showreel/assets/
+showreel/.hyperframes/
+showreel/.thumbnails/
+showreel/.waveform-cache/
+showreel/renders/
+showreel/out/
+
+# --- vídeos originais pesados (o site usa as versões web otimizadas) ---
+Video/*
+!Video/web/
+!Video/posters/
+
+# --- fontes de vídeo brutas ---
+Edição/
+Show/*
+!Show/showreel-web.mp4
+!Show/showreel-poster.jpg
+
+# --- sistema ---
+Thumbs.db
+desktop.ini
+.DS_Store
