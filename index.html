@@ -222,7 +222,7 @@
 <h2 class="font-display text-2xl sm:text-3xl text-white tracking-wide uppercase" data-i18n="showreel_title">★ SHOWREEL ★</h2>
 </div>
 <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mt-2 mb-6" data-i18n="showreel_desc">A quick glimpse of my animations, commercial motion design, visual rhythm, and passion for telling expressive stories that convert and engage.</p>
-<a class="inline-flex items-center gap-3 text-electric-yellow font-bold text-sm hover:underline group/link cursor-pointer pointer-events-auto" href="https://www.behance.net/SouCarlitos" rel="noopener noreferrer" target="_blank"><span data-i18n="showreel_btn">Watch Now</span><span class="w-7 h-7 rounded-full bg-electric-yellow/20 flex items-center justify-center text-electric-yellow group-hover/link:translate-x-1 transition-transform">▶</span></a>
+<a class="inline-flex items-center gap-3 text-electric-yellow font-bold text-sm hover:underline group/link cursor-pointer pointer-events-auto" href="#showreel" onclick="return playShowreel();"><span data-i18n="showreel_btn">Watch Now</span><span class="w-7 h-7 rounded-full bg-electric-yellow/20 flex items-center justify-center text-electric-yellow group-hover/link:translate-x-1 transition-transform">▶</span></a>
 </div>
 <div class="lg:col-span-8">
 <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-zinc-700 bg-noir-950 shadow-inner">
@@ -699,6 +699,17 @@ Seu navegador não suporta vídeo HTML5.
     try { savedLang = localStorage.getItem('portfolio_lang') || 'en'; } catch(e) {}
     setLanguage(savedLang);
   });
+</script>
+<script>
+function playShowreel() {
+  const v = document.querySelector('#showreel video');
+  if (v) {
+    v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+  return false;
+}
 </script>
 </body>
 </html>
