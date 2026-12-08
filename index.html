@@ -103,9 +103,9 @@
 <a class="text-zinc-400 hover:text-white transition-colors cursor-pointer" data-i18n="nav_contact" href="#contato">Contact</a>
 </nav>
 <div class="inline-flex items-center bg-noir-900 border border-zinc-700/80 p-1 rounded-full shadow-inner select-none relative z-10" data-purpose="language-toggle" id="lang-switcher">
-<button aria-label="Mudar para Português" class="cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1" id="btn-pt" onclick="setLanguage('pt')"><span>PT</span></button>
-<button aria-label="Switch to English" class="cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 bg-fire-600 text-white shadow-md flex items-center gap-1" id="btn-en" onclick="setLanguage('en')"><span>★</span><span>EN</span></button>
-<button aria-label="Cambiar a Español" class="cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1" id="btn-es" onclick="setLanguage('es')"><span>ES</span></button>
+<button aria-label="Mudar para Português" class="cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1" id="btn-pt" data-lang="pt" onclick="setLanguage('pt')"><span>PT</span></button>
+<button aria-label="Switch to English" class="cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 bg-fire-600 text-white shadow-md flex items-center gap-1" id="btn-en" data-lang="en" onclick="setLanguage('en')"><span>★</span><span>EN</span></button>
+<button aria-label="Cambiar a Español" class="cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1" id="btn-es" data-lang="es" onclick="setLanguage('es')"><span>ES</span></button>
 </div>
 </div>
 <div class="md:hidden flex items-center cursor-pointer" id="mobile-menu-btn" onclick="toggleMobileMenu()">
@@ -118,9 +118,11 @@
 <div class="md:hidden fixed inset-0 z-[9998] bg-noir-950/95 backdrop-blur-md flex flex-col justify-between p-6" id="mobile-menu" style="transform: translateX(100%); transition: transform 0.3s ease;">
 <button onclick="closeMobileMenu()" aria-label="Fechar menu" class="absolute top-6 right-6 z-10 w-10 h-10 rounded-full bg-noir-900/90 hover:bg-noir-800 text-white flex items-center justify-center border border-noir-700/60"><span class="text-2xl leading-none">×</span></button>
 <div class="flex flex-col gap-3">
-<button class="w-full text-left $4" onclick="setLanguage('pt')">Português</button>
-<button class="w-full text-left $4" onclick="setLanguage('en')">English</button>
-<button class="w-full text-left $4" onclick="setLanguage('es')">Español</button>
+<div class="flex items-center gap-1 bg-noir-900/90 p-1 rounded-full border border-zinc-700/60 w-max">
+<button class="lang-btn px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1" data-lang="pt" onclick="setLanguage('pt')"><span>PT</span></button>
+<button class="lang-btn px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1" data-lang="en" onclick="setLanguage('en')"><span>EN</span></button>
+<button class="lang-btn px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1" data-lang="es" onclick="setLanguage('es')"><span>ES</span></button>
+</div>
 </div>
 <nav class="flex flex-col gap-1">
 <a onclick="closeMobileMenu()" href="#inicio" class="text-zinc-300 hover:text-white py-2 font-semibold">Home</a>
@@ -272,42 +274,67 @@ Seu navegador não suporta vídeo HTML5.
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 <a class="cursor-pointer pointer-events-auto bg-noir-900 rounded-2xl border border-noir-700/80 p-3.5 hover:border-fire-500/80 transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between block" data-purpose="project-card" href="motion-design.html">
 <div>
-<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-fire-600 to-crimson-700 relative flex items-center justify-center p-4">
-<div class="text-center font-display text-2xl font-black text-white tracking-wider rotate-[-4deg] drop-shadow-md">MOTION DESIGN</div>
-<span class="absolute top-2.5 right-2.5 bg-noir-950/85 backdrop-blur-sm text-electric-yellow text-[10px] font-mono font-bold px-2 py-0.5 rounded-full flex items-center gap-1"><span>★</span> Motion Graphics</span>
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden relative bg-noir-950 flex items-end p-4">
+<div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-noir-950/55 to-fire-600/25"></div>
+<div class="absolute inset-0 pointer-events-none" style="background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:26px 26px;"></div>
+<span class="absolute top-2.5 right-2.5 bg-noir-950/85 backdrop-blur-sm text-electric-yellow text-[10px] font-mono font-bold px-2 py-0.5 rounded-full flex items-center gap-1 z-10"><span>★</span> Motion Graphics</span>
+<span class="absolute top-3 left-4 font-mono text-[10px] tracking-[0.3em] text-white/45 z-10">01 / MOTION</span>
+<div class="relative z-10">
+<div class="font-display text-3xl leading-[0.9] font-black uppercase text-white" style="transform: skewX(-6deg); text-shadow: 0 6px 30px rgba(255,42,95,.45);">Motion<br><span class="text-fire-500">Design</span></div>
+<div class="mt-2.5 h-1 w-14 bg-fire-500 rounded-full"></div>
+</div>
+<svg class="absolute right-3 bottom-3 w-9 h-9 text-fire-500/70" fill="currentColor" viewbox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
 </div>
 <div class="pt-3.5 pb-1">
-<h3 class="font-heading font-black text-base text-white tracking-wide group-hover:text-fire-500 transition-colors" data-i18n="proj1_title">DIGITAL CAMPAIGNS</h3>
-<p class="text-zinc-400 text-xs mt-0.5" data-i18n="proj1_desc">Meta Ads, high-conversion creative assets, and dynamic motion design for leading brands</p>
+<h3 class="font-heading font-black text-base text-white tracking-wide group-hover:text-fire-500 transition-colors" data-i18n="proj1_title">MOTION DESIGN</h3>
 </div>
 </div>
 <div class="pt-2 flex items-center justify-between border-t border-zinc-800/80 mt-2"><span class="text-[11px] font-mono text-zinc-400">After Effects</span><span class="text-fire-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-xs font-mono font-bold flex items-center gap-1">View Projects →</span></div>
 </a>
 <a class="cursor-pointer pointer-events-auto bg-noir-900 rounded-2xl border border-noir-700/80 p-3.5 hover:border-electric-yellow/80 transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between block" data-purpose="project-card" href="edicao-videos.html">
 <div>
-<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-amber-500 via-orange-600 to-fire-600 relative flex items-center justify-center p-4">
-<div class="w-24 h-16 rounded-lg border-2 border-noir-950 bg-electric-yellow flex flex-col items-center justify-center shadow-lg"><span class="text-base text-noir-950 font-black">★ ★</span><span class="text-[10px] font-display text-noir-950 tracking-wider">CREATOR</span></div>
-<span class="absolute top-2.5 right-2.5 bg-noir-950/85 backdrop-blur-sm text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full flex items-center gap-1"><span>★</span> Videos &amp; Reels</span>
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden relative bg-noir-950 flex items-end p-4">
+<div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-noir-950/55 to-amber-500/25"></div>
+<div class="absolute inset-0 pointer-events-none" style="background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:26px 26px;"></div>
+<span class="absolute top-2.5 right-2.5 bg-noir-950/85 backdrop-blur-sm text-electric-yellow text-[10px] font-mono font-bold px-2 py-0.5 rounded-full flex items-center gap-1 z-10"><span>★</span> Videos &amp; Reels</span>
+<span class="absolute top-3 left-4 font-mono text-[10px] tracking-[0.3em] text-white/45 z-10">02 / EDIT</span>
+<div class="relative z-10">
+<div class="font-display text-3xl leading-[0.9] font-black uppercase text-white" style="transform: skewX(-6deg); text-shadow: 0 6px 30px rgba(255,180,0,.45);">Edição<br><span class="text-electric-yellow">de Vídeo</span></div>
+<div class="mt-2.5 flex items-center gap-1">
+<span class="h-1 w-14 bg-electric-yellow rounded-full"></span>
+<span class="h-1 w-6 bg-white/30 rounded-full"></span>
+<span class="h-1 w-3 bg-white/20 rounded-full"></span>
+<span class="ml-1 w-4 h-4 rounded-full bg-electric-yellow/90 flex items-center justify-center text-noir-950 text-[9px]">▶</span>
+</div>
+</div>
+<svg class="absolute right-3 bottom-3 w-9 h-9 text-electric-yellow/70" fill="currentColor" viewbox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
 </div>
 <div class="pt-3.5 pb-1">
 <h3 class="font-heading font-black text-base text-white tracking-wide group-hover:text-electric-yellow transition-colors" data-i18n="proj2_title">VIDEO EDITING</h3>
-<p class="text-zinc-400 text-xs mt-0.5" data-i18n="proj2_desc">Dynamic pacing, fast cuts, and high-retention storytelling crafted for TikTok and Instagram</p>
 </div>
 </div>
 <div class="pt-2 flex items-center justify-between border-t border-zinc-800/80 mt-2"><span class="text-[11px] font-mono text-zinc-400">Premiere Pro • After Effects</span><span class="text-electric-yellow group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-xs font-mono font-bold flex items-center gap-1">View Category →</span></div>
 </a>
 <a class="cursor-pointer pointer-events-auto bg-noir-900 rounded-2xl border border-noir-700/80 p-3.5 hover:border-electric-blue/80 transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between block" data-purpose="project-card" href="design-grafico.html">
 <div>
-<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 relative flex items-center justify-center p-4">
-<div class="text-center">
-<svg class="w-10 h-10 text-white mx-auto drop-shadow-md" fill="currentColor" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-<p class="text-white font-display text-xs tracking-wider uppercase mt-1">BRANDING</p>
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden relative bg-noir-950 flex items-end p-4">
+<div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-noir-950/60 to-blue-600/30"></div>
+<div class="absolute inset-0 pointer-events-none" style="background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:26px 26px;"></div>
+<span class="absolute top-2.5 right-2.5 bg-noir-950/85 backdrop-blur-sm text-cyan-300 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full flex items-center gap-1 z-10"><span>★</span> Design &amp; Brand</span>
+<span class="absolute top-3 left-4 font-mono text-[10px] tracking-[0.3em] text-white/45 z-10">03 / BRAND</span>
+<div class="relative z-10">
+<div class="font-display text-3xl leading-[0.9] font-black uppercase text-white" style="transform: skewX(-6deg); text-shadow: 0 6px 30px rgba(0,160,255,.45);">Design<br><span class="text-cyan-300">Gráfico</span></div>
+<div class="mt-2.5 flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-blue-500"></span>
+<span class="w-3 h-3 rounded-full bg-cyan-300"></span>
+<span class="w-3 h-3 rounded-full bg-fire-500"></span>
+<span class="w-3 h-3 rounded-full bg-electric-yellow"></span>
 </div>
-<span class="absolute top-2.5 right-2.5 bg-noir-950/85 backdrop-blur-sm text-cyan-300 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full flex items-center gap-1"><span>★</span> Design &amp; Brand</span>
+</div>
+<svg class="absolute right-3 bottom-3 w-9 h-9 text-cyan-300/70" fill="currentColor" viewbox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
 </div>
 <div class="pt-3.5 pb-1">
 <h3 class="font-heading font-black text-base text-white tracking-wide group-hover:text-electric-blue transition-colors" data-i18n="proj3_title">GRAPHIC DESIGN</h3>
-<p class="text-zinc-400 text-xs mt-0.5" data-i18n="proj3_desc">Visual identity, key visuals, kinetic typography, brand guidelines, and high-impact art direction</p>
 </div>
 </div>
 <div class="pt-2 flex items-center justify-between border-t border-zinc-800/80 mt-2"><span class="text-[11px] font-mono text-zinc-400">Photoshop • Illustrator</span><span class="text-electric-blue group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-xs font-mono font-bold flex items-center gap-1">View Projects →</span></div>
@@ -479,7 +506,7 @@ Seu navegador não suporta vídeo HTML5.
       proj_title: "FEATURED PROJECTS",
       proj_subtitle: "Curated selection of motion graphics, paid media campaigns, storytelling, and corporate films.",
       proj_all: "View All Projects",
-      proj1_title: "DIGITAL CAMPAIGNS",
+      proj1_title: "MOTION DESIGN",
       proj1_desc: "Meta Ads, high-conversion creative assets, and dynamic motion design for leading brands",
       proj2_title: "VIDEO EDITING",
       proj2_desc: "Dynamic pacing, fast cuts, and high-retention storytelling crafted for TikTok and Instagram",
@@ -538,7 +565,7 @@ Seu navegador não suporta vídeo HTML5.
       proj_title: "PROJETOS EM DESTAQUE",
       proj_subtitle: "Seleção de motion graphics, campanhas de mídias pagas, narrativas e vídeos corporativos.",
       proj_all: "Ver Todos os Projetos",
-      proj1_title: "CAMPANHAS DIGITAIS",
+      proj1_title: "MOTION DESIGN",
       proj1_desc: "Meta Ads, criativos de alta conversão e motion para grandes marcas",
       proj2_title: "EDIÇÃO DE VÍDEO",
       proj2_desc: "Animações dinâmicas, edição ágil e retenção para TikTok e Instagram",
@@ -597,7 +624,7 @@ Seu navegador não suporta vídeo HTML5.
       proj_title: "PROYECTOS DESTACADOS",
       proj_subtitle: "Selección de motion graphics, campañas de medios pagos, narrativa y videos corporativos.",
       proj_all: "Ver Todos los Proyectos",
-      proj1_title: "CAMPAÑAS DIGITALES",
+      proj1_title: "MOTION DESIGN",
       proj1_desc: "Meta Ads, creativos de alta conversión y motion design para marcas líderes",
       proj2_title: "EDICIÓN DE VIDEO",
       proj2_desc: "Animación dinámica, edición ágil y alta retención para TikTok e Instagram",
@@ -639,19 +666,14 @@ Seu navegador não suporta vídeo HTML5.
         el.innerHTML = data[key];
       }
     });
-    const btnPt = document.getElementById('btn-pt');
-    const btnEn = document.getElementById('btn-en');
-    const btnEs = document.getElementById('btn-es');
-    const activeClass = 'cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 bg-fire-600 text-white shadow-md flex items-center gap-1';
-    const inactiveClass = 'cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1';
-    if (btnPt && btnEn && btnEs) {
-      btnPt.className = inactiveClass; btnPt.innerHTML = '<span>PT</span>';
-      btnEn.className = inactiveClass; btnEn.innerHTML = '<span>EN</span>';
-      btnEs.className = inactiveClass; btnEs.innerHTML = '<span>ES</span>';
-      if (lang === 'en') { btnEn.className = activeClass; btnEn.innerHTML = '<span>★</span><span>EN</span>'; }
-      else if (lang === 'pt') { btnPt.className = activeClass; btnPt.innerHTML = '<span>★</span><span>PT</span>'; }
-      else if (lang === 'es') { btnEs.className = activeClass; btnEs.innerHTML = '<span>★</span><span>ES</span>'; }
-    }
+    const activeClass = 'lang-btn cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 bg-fire-600 text-white shadow-md flex items-center gap-1';
+    const inactiveClass = 'lang-btn cursor-pointer px-2.5 py-1 text-xs font-mono font-black rounded-full transition-all duration-200 text-zinc-400 hover:text-zinc-200 flex items-center gap-1';
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+      const code = btn.getAttribute('data-lang');
+      const isActive = code === lang;
+      btn.className = isActive ? activeClass : inactiveClass;
+      btn.innerHTML = isActive ? '<span>★</span><span>' + code.toUpperCase() + '</span>' : '<span>' + code.toUpperCase() + '</span>';
+    });
     try { localStorage.setItem('portfolio_lang', lang); } catch(e) {}
   }
 
